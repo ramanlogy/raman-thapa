@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/yap", "destination": "https://123.tail8b2df9.ts.net/yap" },
+    { "source": "/yap/:path*", "destination": "https://123.tail8b2df9.ts.net/yap/:path*" }
+  ]
+}
