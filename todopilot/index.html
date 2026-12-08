@@ -69,7 +69,22 @@ img{display:block;max-width:100%}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .hero h1{font-size:var(--f1);font-weight:500;line-height:1.4;letter-spacing:-.012em;text-wrap:pretty}
 .hero h1 b{font-weight:600}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.join{margin-top:28px;max-width:560px}
+.join-row{display:flex;flex-wrap:wrap;gap:8px}
+.join input[type=email]{flex:1 1 240px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgb(28 26 23/.22);background:rgb(255 255 255/.78);color:var(--ink);font:400 var(--f3) var(--sans);backdrop-filter:blur(6px)}
+.join input[type=email]::placeholder{color:var(--muted)}
+.join input[type=email]:focus{outline:2px solid var(--link);outline-offset:1px;border-color:transparent}
+.join .btn{cursor:pointer}
+.join .btn:disabled{opacity:.6;cursor:wait}
+.join .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.join-note{margin-top:10px;font-size:var(--f4);color:var(--ink2)}
+.join.bad .join-note{color:#a33a2c}
+.join.bad input[type=email]{border-color:#a33a2c}
+.join.ok .join-row{display:none}
+.join.ok .join-note{font-size:var(--f3);color:var(--ink);font-weight:500;margin-top:0;padding:10px 14px;border-radius:8px;background:rgb(255 255 255/.78);border:1px solid var(--line);display:inline-block}
+.end-form{max-width:560px;margin:0 auto 40px;text-align:left}
+.end-form .join{margin-top:0}
 
 /* the "Tonight" card */
 .card{position:relative;background:var(--glass);border:1px solid rgb(255 255 255/.6);border-radius:14px;padding:18px 20px 10px;box-shadow:var(--shadow);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
@@ -144,6 +159,7 @@ footer .credit{max-width:60ch;margin:14px auto 0;line-height:1.55}
   .hero::before{background:linear-gradient(180deg,rgb(247 246 242/.82) 0%,rgb(247 246 242/.55) 55%,rgb(247 246 242/.05) 82%,var(--paper) 100%)}
   .card{margin-top:56px}
   .faq{grid-template-columns:minmax(0,1fr)}
+  .join .btn{flex:1 1 auto;justify-content:center}
   .sec-head .sub{display:none}
   .story li{grid-template-columns:minmax(0,1fr);gap:2px}
 }
@@ -163,7 +179,7 @@ footer .credit{max-width:60ch;margin:14px auto 0;line-height:1.55}
 <header class="bar rv">
   <a class="logo" href="#top"><img src="/todopilot/img/logo-64.png" alt="">TodoPilot</a>
   <nav><a href="#evening">An evening</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
-  <span class="btn dark" aria-disabled="true">Coming soon</span>
+  <a class="btn dark" href="#join" data-focus="email-hero">Get notified</a>
 </header>
 
 <section class="hero" id="top">
@@ -173,11 +189,16 @@ footer .credit{max-width:60ch;margin:14px auto 0;line-height:1.55}
   </div>
   <div class="wrap">
     <div>
-      <h1 id="lede"><b>The things you meant to do today, actually done.</b> Save a to-do from any page in Chrome. When you're ready, Claude does it in your own browser while you watch, and ticks it off.</h1>
-      <div class="actions rv" style="--d:.9s">
-        <span class="btn dark" aria-disabled="true">Coming soon to Chrome</span>
-        <a class="btn light" href="#evening">See how an evening goes</a>
-      </div>
+      <h1 id="lede"><b>A to-do list that does itself.</b> Add a task and pick a time. Claude does it for you in Chrome.</h1>
+      <form class="join rv" id="join" style="--d:.9s" action="https://todopilot-waitlist.boxlater.workers.dev/join" method="post" novalidate>
+        <label class="sr" for="email-hero">Your email</label>
+        <div class="join-row">
+          <input id="email-hero" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn dark" type="submit">Notify me when it's live</button>
+        </div>
+        <p class="join-note" role="status">Coming soon to Chrome. We'll email you once, when it's live. <a href="/todopilot/privacy/#waitlist">Privacy</a></p>
+      </form>
     </div>
     <aside class="card rv" style="--d:.6s" aria-live="polite">
       <div class="card-top"><span class="label">Tonight</span><span class="label" id="left">4 left</span></div>
@@ -197,11 +218,11 @@ footer .credit{max-width:60ch;margin:14px auto 0;line-height:1.55}
       <div>
         <div class="sec-head"><h2>An evening with TodoPilot</h2><p class="sub">A Tuesday, start to finish</p></div>
         <ol class="story">
-          <li class="sv"><time>2:14 pm</time><div><b>You find a standing desk on a blog.</b><span>No time now. One click and the page is on tonight's list, link and all. Back to work.</span></div></li>
-          <li class="sv"><time>6:40 pm</time><div><b>Maya sends you an article.</b><span>You save it before the chat buries it. Your head stays clear.</span></div></li>
-          <li class="sv"><time>9:00 pm</time><div><b>Four things, all from today.</b><span>You open the list beside the page you're on and swipe the desk to Claude.</span></div></li>
-          <li class="sv"><time>9:03 pm</time><div><b>Claude shops. You watch.</b><span>It works in a tab you can see, in your own Chrome with your logins, compares three desks under $300, and stops to ask before adding one to your cart.</span></div></li>
-          <li class="sv"><time>9:05 pm</time><div><b>Done, with the link.</b><span>You say yes. The to-do ticks itself off with the answer. The article is next.</span></div></li>
+          <li class="sv"><time>8:10 am</time><div><b>Your inbox is full of shop emails again.</b><span>No time now. One click and "unsubscribe from all of these" is on tonight's list. Back to work.</span></div></li>
+          <li class="sv"><time>1:30 pm</time><div><b>The dog food is almost gone.</b><span>You add "reorder, same as last time". Ten seconds, and your head stays clear.</span></div></li>
+          <li class="sv"><time>9:00 pm</time><div><b>Four boring jobs, all from today.</b><span>You open the list beside the page you're on and hand them to Claude.</span></div></li>
+          <li class="sv"><time>9:02 pm</time><div><b>Claude clicks. You don't.</b><span>It works in a tab you can see, in your own Chrome with your logins. It opens each shop email, finds the unsubscribe link and clicks it. Fifteen in a row.</span></div></li>
+          <li class="sv"><time>9:06 pm</time><div><b>It stops before paying.</b><span>The dog food is in your cart, same as last time. You say yes. Both to-dos tick themselves off.</span></div></li>
           <li class="sv"><time>Midnight</time><div><b>Tomorrow starts clean.</b><span>Whatever you didn't get to lets go when its deadline passes. No pile waiting for you.</span></div></li>
         </ol>
       </div>
@@ -228,7 +249,16 @@ footer .credit{max-width:60ch;margin:14px auto 0;line-height:1.55}
 </main>
 
 <footer>
-  <div class="end"><img src="/todopilot/img/pilot-thumbs.webp" alt="" loading="lazy"><span>Set the course. Sit back.</span><span class="label">TodoPilot for Chrome is coming soon</span></div>
+  <div class="end"><img src="/todopilot/img/pilot-thumbs.webp" alt="" loading="lazy"><span>Set the course. Sit back.</span></div>
+  <div class="end-form"><form class="join" action="https://todopilot-waitlist.boxlater.workers.dev/join" method="post" novalidate>
+    <label class="sr" for="email-end">Your email</label>
+    <div class="join-row">
+      <input id="email-end" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn dark" type="submit">Notify me when it's live</button>
+    </div>
+    <p class="join-note" role="status">Coming soon to Chrome. We'll email you once, when it's live. <a href="/todopilot/privacy/#waitlist">Privacy</a></p>
+  </form></div>
   <p>TodoPilot · by Raman Thapa, Nepal</p>
   <nav><a href="/todopilot/terms/">Terms</a><a href="/todopilot/privacy/">Privacy</a><a href="/todopilot/refund/">Refunds</a><a href="/todopilot/contact/">Contact</a></nav>
   <p class="credit">Paintings: John Constable, <i>Wivenhoe Park, Essex</i>, 1816, National Gallery of Art, Washington. John Frederick Kensett, <i>Lake George</i>, 1869, The Metropolitan Museum of Art. Both public domain.</p>
@@ -262,10 +292,10 @@ document.querySelectorAll('.sv').forEach((el, i) => { if (io) { el.style.transit
 
 // the Tonight card: the pilot ticks one off every few seconds (or when you press it) and changes pose
 const todos = [
-  ['Find a standing desk under $300', 'Best pick found, link added'],
-  ['Book a table for Friday, 4 people', 'Booked for 8 pm, after your yes'],
-  ['Read the article Maya sent', 'Summary added'],
-  ['Check the weather for the hike', 'Clear, about 9°C'],
+  ['Unsubscribe from 15 shop emails', 'All 15 done'],
+  ['Reorder dog food, same as last time', 'Ordered, after your yes'],
+  ['Copy these 20 prices into my sheet', 'All 20 rows added'],
+  ['Renew my library books', '3 books renewed'],
 ];
 let doneN = 0, timer;
 const list = document.getElementById('list'), left = document.getElementById('left');
@@ -292,6 +322,31 @@ pilot.addEventListener('click', tick);
 const arts = document.querySelectorAll('.art img');
 let ai = 0;
 if (!reduce) setInterval(() => { if (document.hidden) return; arts[ai].classList.remove('on'); ai = (ai + 1) % arts.length; arts[ai].classList.add('on'); }, 11000);
+
+// waitlist: save the email so we can write once when the extension is live
+const NOTE = 'Coming soon to Chrome. We\'ll email you once, when it\'s live. <a href="/todopilot/privacy/#waitlist">Privacy</a>';
+const say = (form, cls, html) => { form.classList.remove('ok', 'bad'); if (cls) form.classList.add(cls); form.querySelector('.join-note').innerHTML = html; };
+document.querySelectorAll('form.join').forEach(form => {
+  const input = form.querySelector('input[type=email]'), btn = form.querySelector('button');
+  input.addEventListener('input', () => { if (form.classList.contains('bad')) say(form, '', NOTE); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { say(form, 'bad', 'That email doesn\'t look right. Check it and try again.'); input.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      const r = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, website: form.querySelector('.hp').value }) });
+      const d = await r.json().catch(() => ({}));
+      if (d.ok) {
+        document.querySelectorAll('form.join').forEach(f => say(f, 'ok', 'You\'re on the list. We\'ll email ' + email.replace(/[&<>"']/g, '') + ' once, when TodoPilot is live.'));
+        return;
+      }
+      say(form, 'bad', d.error === 'email' ? 'That email doesn\'t look right. Check it and try again.' : d.error === 'slow_down' ? 'Too many tries from here. Please wait a few minutes.' : 'Couldn\'t save that. Please try again.');
+    } catch { say(form, 'bad', 'Couldn\'t reach the server. Check your connection and try again.'); }
+    finally { btn.disabled = false; btn.textContent = 'Notify me when it\'s live'; }
+  });
+});
+document.querySelectorAll('[data-focus]').forEach(a => a.addEventListener('click', () => setTimeout(() => document.getElementById(a.dataset.focus)?.focus({ preventScroll: true }), 450)));
 
 // short preloader: waits for fonts and the first painting (at most 2.2s), then the hero comes in
 const wait = ms => new Promise(r => setTimeout(r, ms));
