@@ -5,327 +5,322 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TodoPilot for Chrome</title>
 <meta name="description" content="Save anything from the web as a to-do. Hand it off, and Claude does it in your own Chrome.">
+<link rel="icon" href="/todopilot/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/todopilot/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/todopilot/img/favicon-16.png">
+<link rel="apple-touch-icon" href="/todopilot/img/apple-touch-icon.png">
+<meta property="og:image" content="/todopilot/img/icon-512.png">
+<link rel="preload" as="image" href="/todopilot/img/pilot-wave.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* VOICE occasion: a launch page, friendly and confident, few words
-   IDEA a little pilot who flies your to-dos for you: the sky is the page, the tick is its smile
-   PICTURE a 3D round yellow pilot in cap, goggles and red scarf, flying among clouds beside a to-do card it ticks off
-   COLOUR cobalt field, sunny yellow mascot, white panels, ink; one palette, night is deeper cobalt
-   TYPE Jost (geometric, Futura-like, Paul Rand) + Inter
-   LAYOUT laptop: title column left, stage right inside a full-bleed cobalt band; phone: title, stage, card */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f24);--ink:light-dark(#121633,#eef0ff);--soft:light-dark(#5a5f80,#a9add0);--line:light-dark(#e4e6f2,#262b52);--panel:light-dark(#f4f5fb,#141a3a);--cob:#2a3bff;--cobd:#1a27c9;--sun:#ffcf2e;--sund:#f0b400;--pink:#ff8fa8}
+/* TYPE   Instrument Serif (display) + Geist (text)
+   SIZES  exactly four: --f1 hero, --f2 section titles and prices, --f3 body, --f4 small
+   COLOUR plain: white / ink, with the mascot's cobalt and yellow as the only accents. No gradients.
+   HERO   full screen, lede top left, demo card top right, the pilot in the middle, title spread across the bottom.
+          Each ticked to-do switches the pilot's pose (wave, thumbs up, clipboard). */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b0f24);--ink:light-dark(#121633,#eef0ff);--soft:light-dark(#4d5275,#b4b8da);
+  --line:light-dark(#e4e6f2,#262b52);--panel:light-dark(#f5f6fb,#131939);--tint:light-dark(#eef1ff,#161d45);
+  --cob:#2f4bff;--accent:light-dark(#2f4bff,#9aa8ff);--sun:#ffcc33;
+  --f1:clamp(64px,10.4vw,172px);--f2:clamp(36px,4.4vw,64px);--f3:17px;--f4:14px;
+  --serif:"Instrument Serif",Georgia,serif;--sans:Geist,system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--pad:max(4vw,20px)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Jost,Futura,"Century Gothic",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,6.4vw,84px);font-weight:700}
-h2{font-size:clamp(32px,4vw,48px);font-weight:600}
-h3{font-size:22px;font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f3)/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;text-wrap:balance}
+h2{font-size:var(--f2)}
+h2 em,h1 em{color:var(--accent)}
+h3{font:600 var(--f3)/1.3 var(--sans);margin:0}
+em{font-style:italic}
 p{margin:0}
 a{color:inherit}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin-inline:auto}
-.mark{width:30px;height:30px;flex:none}
-nav{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff;padding:12px max(5vw,16px)}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:700 24px Jost,sans-serif;text-decoration:none;letter-spacing:-.02em}
-nav .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap;font-weight:500}
-nav .links a{text-decoration:none;opacity:.85}
-nav .links a:hover{opacity:1;text-decoration:underline}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 17px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.btn:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1340px;margin-inline:auto}
+.band{padding:clamp(72px,10vw,140px) var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:500 var(--f3) var(--sans);text-decoration:none;white-space:nowrap}
+.btn:focus-visible,a:focus-visible,.pilot:focus-visible{outline:3px solid var(--cob);outline-offset:4px}
+.primary{background:var(--cob);color:#fff}
 .sun{background:var(--sun);color:#121633}
-.sun:hover{background:#ffd84f}
-.hero{background:linear-gradient(180deg,var(--cob) 0%,#4a63ff 100%);color:#fff;padding-top:clamp(24px,4vw,56px);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-40px;height:110px;background:radial-gradient(60px 46px at 8% 40%,#fff 98%,#0000),radial-gradient(90px 60px at 20% 70%,#fff 98%,#0000),radial-gradient(70px 50px at 35% 60%,#fff 98%,#0000),radial-gradient(110px 70px at 55% 80%,#fff 98%,#0000),radial-gradient(80px 55px at 72% 55%,#fff 98%,#0000),radial-gradient(120px 70px at 90% 75%,#fff 98%,#0000);opacity:.9;pointer-events:none}
-:root[data-theme=dark] .hero::after{opacity:.12}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero::after{opacity:.12}}
-.hero .wrap{position:relative;z-index:1}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero p.lede{font-size:clamp(18px,1.8vw,21px);max-width:30em;margin:34px 0 30px;color:#e3e6ff}
-.hero small{display:block;margin-top:14px;color:#c9ceff;font-size:14px}
-.stage{position:relative;height:clamp(420px,46vw,600px)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
-.card{position:absolute;right:0;top:8%;width:min(290px,48%);background:#fff;color:#121633;border-radius:20px;padding:16px 16px 10px;box-shadow:0 20px 0 -6px var(--cobd)}
-.card h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
-.card h3 span{font:500 13px Inter,sans-serif;color:#5a5f80}
-.card ul{list-style:none;margin:10px 0 0;padding:0}
-.card li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #eceef7;font-size:14.5px;line-height:1.35;transition:color .3s}
-.card li i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #c3c7e0;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.icon{border-radius:22%}
+
+/* ---- preloader ---- */
+.pre{display:none}
+.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:50;background:var(--bg);transition:transform .9s cubic-bezier(.76,0,.24,1);animation:preSafe 0s 6s forwards}
+.pre img{width:110px;height:auto;animation:popIn .7s var(--ease) both}
+.loaded .pre{transform:translateY(-100%)}
+@keyframes popIn{0%{transform:scale(0) rotate(-12deg)}60%{transform:scale(1.08) rotate(3deg)}100%{transform:none}}
+@keyframes preSafe{to{visibility:hidden}}
+.js body:not(.loaded){overflow:hidden}
+
+/* ---- header ---- */
+.top{position:fixed;inset:0 0 auto;z-index:20;padding:18px var(--pad);transition:background .3s,padding .3s,box-shadow .3s}
+.top .wrap{display:flex;align-items:center;gap:28px}
+.top.scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-block:12px;box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+.logo img{width:30px;height:30px}
+.top nav{margin-left:auto;display:flex;gap:28px}
+.top nav a{text-decoration:none;color:var(--soft);transition:color .2s}
+.top nav a:hover{color:var(--ink)}
+
+/* ---- hero ---- */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:20px;padding:120px var(--pad) clamp(28px,3.4vw,52px);overflow:hidden}
+.lede{grid-column:1/5;grid-row:1;max-width:27ch;color:var(--soft)}
+.lede b{color:var(--ink);font-weight:600}
+.card{grid-column:9/13;grid-row:1;justify-self:end;width:min(300px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px 18px 8px;box-shadow:0 24px 50px -30px rgb(18 22 51/.35);font-size:var(--f4)}
+.card h3{display:flex;justify-content:space-between;align-items:baseline}
+.card h3 span{font:500 var(--f4) var(--sans);color:var(--accent)}
+.card ul{list-style:none;margin:8px 0 0;padding:0}
+.card li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);line-height:1.35;transition:color .3s}
+.card li i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s}
 .card li i svg{opacity:0}
-.card li.done{color:#9a9eb8;text-decoration:line-through}
-.card li.done i{background:var(--cob);border-color:var(--cob)}
+.card li.done{color:var(--soft)}
+.card li.done b{text-decoration:line-through}
+.card li.done i{background:var(--cob);border-color:var(--cob);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 .card li.done i svg{opacity:1}
 .card li b{font-weight:500;display:block}
-.card li em{font-style:normal;font-size:12.5px;color:var(--cob);text-decoration:none;display:none}
+.card li em{font-style:normal;color:var(--accent);display:none}
 .card li.done em{display:block}
-.hint{position:absolute;left:4%;bottom:6%;font-size:14px;color:#c9ceff}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:40px}
-.step{background:var(--panel);border-radius:24px;padding:22px 22px 26px}
-.step svg{width:100%;height:auto;display:block;margin-bottom:18px;border-radius:16px}
-.step p{color:var(--soft);margin-top:8px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.yellow{background:var(--sun);color:#121633}
-.yellow p{color:#3a3a2a}
-.rules{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
-.rules li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
-.rules li i{flex:none;width:28px;height:28px;border-radius:50%;background:#121633;display:grid;place-items:center;margin-top:1px}
-.tabs{background:#fff;border-radius:22px;padding:16px;box-shadow:0 18px 0 -6px var(--sund)}
+@keyframes pop{from{transform:scale(.4)}}
+.pilot{grid-column:4/10;grid-row:1/3;justify-self:center;align-self:center;position:relative;width:min(44vh,400px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pilot::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--tint);z-index:-1}
+.pilot img{position:absolute;inset:0;margin:auto;width:86%;height:86%;object-fit:contain;opacity:0;transform:scale(.9) translateY(10px);transition:opacity .35s ease,transform .6s var(--ease)}
+.pilot img.on{opacity:1;transform:none}
+.pilot.hop img.on{animation:hop .6s var(--ease)}
+@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-14%) rotate(-4deg)}70%{transform:translateY(2%) scale(1.03,.97)}100%{transform:none}}
+.title{grid-column:1/-1;grid-row:3;font-size:var(--f1);line-height:.88;pointer-events:none}
+.title .l1,.title .l2{display:block}
+.title .l2{text-align:right}
+.hero .cta{grid-column:1/6;grid-row:3;align-self:end;justify-self:start;margin-bottom:.4vw;z-index:1}
+.hero .cta .dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.7;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.2;transform:scale(.7)}}
+
+/* ---- reveal after preloader ---- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em}
+.w>*{display:inline-block;transform:translateY(112%) rotate(4deg);transform-origin:0 100%;transition:transform 1.3s var(--ease) var(--d,0s)}
+.ready .w>*{transform:none}
+.js .fade{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.ready .fade{opacity:1;transform:none}
+.js .pilot.fade{transform:scale(.6)}
+.ready .pilot.fade{transform:none;transition:opacity .6s ease .35s,transform 1s cubic-bezier(.3,1.5,.5,1) .35s}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---- sections ---- */
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.head h2{grid-column:1/8}
+.head p{grid-column:9/13;color:var(--soft)}
+.head p a{color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.step svg{width:100%;height:auto;display:block;border-radius:20px;margin-bottom:22px}
+.step h3{display:flex;gap:12px;align-items:baseline}
+.step h3 span{color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
+.step p{color:var(--soft);margin-top:8px;max-width:36ch}
+.soft{background:var(--panel)}
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:center}
+.split>div:first-child{grid-column:1/6}
+.split .browser{grid-column:7/13}
+.split p{margin-top:20px;color:var(--soft);max-width:34em}
+.rules{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.rules li{display:flex;gap:14px;align-items:flex-start}
+.rules li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cob);display:grid;place-items:center}
+.browser{background:#fff;border:1px solid #e4e6f2;border-radius:18px;box-shadow:0 30px 60px -36px rgb(18 22 51/.4);overflow:hidden;font-size:var(--f4);color:#121633}
+.browser .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:#f5f6fb;border-bottom:1px solid #e7e9f3}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:#d5d8e8}
+.browser .bar span{margin-left:12px;flex:1;background:#fff;border-radius:8px;padding:5px 12px;color:#5a5f80;box-shadow:inset 0 0 0 1px #e7e9f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{padding:16px}
 .tabbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.tab{font-size:13px;padding:7px 12px;border-radius:10px 10px 0 0;background:#eceef7;color:#5a5f80;white-space:nowrap}
-.grp{background:var(--sun);color:#121633;font-weight:600;border-radius:8px;padding:4px 10px;font-size:13px}
-.tab.on{background:#fff;color:#121633;box-shadow:inset 0 2px 0 var(--sun)}
-.log{margin-top:12px;border-top:1px solid #eceef7;padding-top:12px;display:grid;gap:8px;color:#121633;font-size:14.5px}
+.tab{padding:7px 12px;border-radius:10px 10px 0 0;background:#eef0f7;color:#4d5275;white-space:nowrap}
+.tab.on{background:#fff;color:#121633;box-shadow:inset 0 2px 0 var(--cob)}
+.grp{background:var(--sun);font-weight:600;border-radius:8px;padding:4px 10px}
+.log{margin-top:12px;border-top:1px solid #eceef7;padding-top:12px;display:grid;gap:8px}
 .log div{display:flex;gap:10px;align-items:baseline}
-.log span{flex:none;font-size:12.5px;color:#5a5f80;width:4.6em;font-variant-numeric:tabular-nums}
-.ask{background:#fff7d6;border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.log span{flex:none;color:#4d5275;width:4.8em;font-variant-numeric:tabular-nums}
+.ask{background:#f5f6fb;border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:inset 0 0 0 1px #e4e6f2}
 .ask b{font-weight:600}
-.mini{min-height:36px;padding:0 14px;font-size:14px;border-radius:999px;border:0;background:var(--cob);color:#fff;font-weight:600}
-.privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:32px}
-.privacy div{border-top:3px solid var(--cob);padding-top:16px}
-.privacy p{color:var(--soft);margin-top:8px}
-.faq{max-width:820px;margin-top:28px}
-details{border-top:1px solid var(--line);padding:18px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font:600 19px Jost,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";font-size:24px;line-height:1;color:var(--cob)}
-details[open] summary::after{content:"–"}
-details p{color:var(--soft);margin-top:10px;max-width:62ch}
-.end{background:var(--cob);color:#fff;text-align:left}
-.end .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.end p{color:#dfe3ff;margin-top:10px;font-size:18px}
-.bigmark{width:clamp(96px,12vw,150px);height:auto;flex:none}
-footer{background:var(--cobd);color:#cfd3ff;font-size:14px}
-footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer a{color:#fff}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:36px;max-width:920px}
-.plan{background:var(--panel);border-radius:24px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px}
-.plan.pro{background:var(--cob);color:#fff;box-shadow:0 18px 0 -6px var(--sund)}
-.plan .price{font:700 44px Jost,sans-serif;letter-spacing:-.02em}
-.plan .price span{font:500 16px Inter,sans-serif;opacity:.8}
+.mini{min-height:36px;padding:0 14px;font:600 var(--f4) var(--sans);border-radius:999px;border:0;background:var(--cob);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.plan{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:16px}
+.plan.pro{border:2px solid var(--cob)}
+.plan .price{font:400 var(--f2)/1 var(--serif)}
+.plan .price span{font:400 var(--f3) var(--sans);color:var(--soft)}
 .plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--cob);display:grid;place-items:center;margin-top:1px}
-.plan.pro li i{background:var(--sun)}
-.plan.pro li i svg path{stroke:#121633}
-.plan small{color:var(--soft);font-size:14px}
-.plan.pro small{color:#dfe3ff}
+.plan small{color:var(--soft);font-size:var(--f4)}
 .plan .btn{align-self:flex-start;margin-top:auto}
-.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.note{color:var(--soft);margin-top:30px;font-size:15px;max-width:80ch}
-.note a{color:var(--cob)}
-footer .legal{display:flex;gap:16px;flex-wrap:wrap}
-/* ---- polish layer ---- */
-nav{background:color-mix(in srgb,var(--cob) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .3s}
-nav.scrolled{box-shadow:0 1px 0 rgb(255 255 255/.12),0 10px 30px -12px rgb(10 18 122/.55)}
-nav .cta{min-height:38px;padding:0 16px;font-size:14.5px;margin-left:6px}
-.hero{background:radial-gradient(900px 500px at 78% 30%,#5b74ff 0%,#0000 60%),radial-gradient(700px 420px at 0% 0%,#1d2be0 0%,#0000 70%),linear-gradient(180deg,#2433f5 0%,#3f57ff 70%,#5a72ff 100%);padding-bottom:clamp(90px,9vw,130px)}
-.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.55) 1px,#0000 1.4px);background-size:34px 34px;mask-image:radial-gradient(ellipse 70% 60% at 30% 30%,#000 0%,#0000 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 30% 30%,#000 0%,#0000 75%);opacity:.35;pointer-events:none}
-.hero::after{display:none}
-.skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(70px,9vw,130px);display:block;pointer-events:none;z-index:0}
-.skyline .back{fill:#fff;opacity:.28}
-.skyline .front{fill:var(--bg)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.22);font-size:14px;font-weight:500;color:#eef0ff;margin-bottom:22px}
-.eyebrow b{background:var(--sun);color:#121633;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;letter-spacing:.02em}
-.hl{position:relative;white-space:nowrap;color:var(--sun)}
-.hl svg{position:absolute;left:-2%;bottom:-.16em;width:104%;height:.32em;overflow:visible}
-.hl path{fill:none;stroke:var(--sun);stroke-width:7;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .5s cubic-bezier(.65,0,.35,1) forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-.sun{box-shadow:0 10px 24px -8px rgb(240 180 0/.7),inset 0 -3px 0 rgb(0 0 0/.08);transition:transform .2s,box-shadow .2s,background .2s}
-.sun:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgb(240 180 0/.8),inset 0 -3px 0 rgb(0 0 0/.08)}
-.hero .btn .dot{width:8px;height:8px;border-radius:50%;background:#121633;opacity:.6;animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.15;transform:scale(.7)}}
-.trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;font-size:14px;color:#d4d8ff}
-.trust span{display:inline-flex;align-items:center;gap:7px}
-.trust svg{width:16px;height:16px;flex:none}
-.hero small{display:none}
-.card{border-radius:22px;box-shadow:0 30px 60px -20px rgb(10 18 122/.55),0 2px 0 rgb(255 255 255/.6) inset;transform:rotate(1.5deg);animation:float 6s ease-in-out infinite;padding:18px 18px 12px}
-@keyframes float{50%{transform:rotate(1.5deg) translateY(-8px)}}
-.card h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d4d;margin-right:8px;transform:translateY(-2px);box-shadow:0 0 0 4px #ffe1e1}
-.card h3{justify-content:flex-start}
-.card h3 span{margin-left:auto;background:#eef0ff;color:var(--cob);border-radius:999px;padding:2px 9px;font-weight:600;font-size:12px}
-.card li.done i{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
-.hint{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);padding:7px 14px;border-radius:999px;color:#eef0ff;bottom:2%}
-.hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);animation:pulse 1.6s ease-in-out infinite}
-.kicker{display:inline-block;font:600 13px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cob);margin-bottom:14px}
-:root[data-theme=dark] .kicker{color:#8f9cff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kicker{color:#8f9cff}}
-.yellow .kicker{color:#121633;opacity:.7}
-.head{max-width:720px}
-.head p{color:var(--soft);font-size:18px;margin-top:14px}
-.step{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--bg));transition:transform .25s,box-shadow .25s}
-.step:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgb(42 59 255/.45)}
-.step .num{position:absolute;top:34px;left:34px;width:34px;height:34px;border-radius:50%;background:var(--sun);color:#121633;font:700 17px Jost,sans-serif;display:grid;place-items:center;box-shadow:0 6px 14px -4px rgb(0 0 0/.35)}
-.step svg{box-shadow:0 14px 30px -18px rgb(26 39 201/.8)}
-.yellow{background:radial-gradient(800px 400px at 85% 50%,#ffe27a,#0000 70%),var(--sun)}
-.browser{background:#fff;border-radius:18px;box-shadow:0 40px 70px -30px rgb(110 70 0/.55),0 0 0 1px rgb(0 0 0/.04);overflow:hidden;transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .5s}
-.browser:hover{transform:none}
-.browser .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:#f3f4fa;border-bottom:1px solid #e7e9f3}
-.browser .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
-.browser .bar i:nth-child(2){background:#febc2e}.browser .bar i:nth-child(3){background:#28c840}
-.browser .bar span{margin-left:12px;flex:1;background:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;color:#7a7fa0;box-shadow:inset 0 0 0 1px #e7e9f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.browser .tabs{box-shadow:none;border-radius:0}
-.log div{animation:none}
-.ask{box-shadow:inset 0 0 0 1px #ffe089}
-.plans{margin-inline:0;max-width:none}
-.plan{border:1px solid var(--line);position:relative;transition:transform .25s,box-shadow .25s}
-.plan:hover{transform:translateY(-4px)}
-.plan.pro{border-color:transparent;background:radial-gradient(500px 300px at 100% 0%,#5b74ff,#0000 70%),var(--cob);box-shadow:0 18px 0 -6px var(--sund),0 40px 60px -30px rgb(42 59 255/.7)}
-.badge{position:absolute;top:22px;right:22px;background:var(--sun);color:#121633;font:600 12.5px Inter,sans-serif;padding:5px 11px;border-radius:999px}
-.privacy div{border-top:0;padding:24px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
-.privacy .ic{width:46px;height:46px;border-radius:14px;background:var(--cob);display:grid;place-items:center;margin-bottom:16px;box-shadow:0 10px 20px -10px rgb(42 59 255/.8)}
-.privacy .ic svg{width:22px;height:22px}
-.faqgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
-.faqgrid .faq{margin-top:0;max-width:none}
-.faqgrid .side p{color:var(--soft);margin-top:14px;font-size:17px}
-.faqgrid .side a{color:var(--cob);font-weight:600}
-details{transition:background .2s}
-summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:500 20px Inter,sans-serif;transition:transform .3s,background .2s}
-details[open] summary::after{content:"+";transform:rotate(45deg);background:var(--sun);color:#121633}
+.note{color:var(--soft);margin-top:28px;font-size:var(--f4);max-width:80ch}
+.note a{color:var(--accent)}
+.privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.privacy div{border-top:1px solid var(--line);padding-top:22px}
+.privacy p{color:var(--soft);margin-top:8px}
+.faqgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:start}
+.faqgrid .side{grid-column:1/5}
+.faqgrid .side p{color:var(--soft);margin-top:18px}
+.faqgrid .side a{color:var(--accent);font-weight:500}
+.faqgrid .side img{width:min(220px,60%);margin-top:32px}
+.faq{grid-column:6/13}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
 summary::-webkit-details-marker{display:none}
-.endcard{position:relative;overflow:hidden;border-radius:32px;background:radial-gradient(600px 300px at 90% 20%,#5b74ff,#0000 70%),var(--cob);color:#fff;padding:clamp(36px,6vw,72px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.endcard p{color:#dfe3ff;margin-top:12px;font-size:18px}
-.endcard .bigmark{animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 20px 22px rgb(10 18 122/.5))}
-.endcard::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.5) 1px,#0000 1.4px);background-size:30px 30px;opacity:.25;mask-image:linear-gradient(90deg,#000,#0000 70%);-webkit-mask-image:linear-gradient(90deg,#000,#0000 70%)}
-.endcard>*{position:relative}
-@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
-.end{background:var(--bg);color:inherit}
-footer{background:var(--bg);color:var(--soft);border-top:1px solid var(--line)}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:400;transition:transform .3s,background .2s}
+details[open] summary::after{transform:rotate(45deg);background:var(--cob);color:#fff}
+details p{color:var(--soft);margin-top:10px;max-width:62ch}
+.endcard{border-radius:32px;background:var(--cob);color:#fff;padding:clamp(36px,6vw,88px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.endcard h2 em{color:#fff}
+.endcard p{color:#fff;opacity:.85;margin-top:14px}
+.endcard img{width:clamp(140px,18vw,240px);height:auto;flex:none}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:var(--f4);padding:24px var(--pad)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 footer a{color:var(--soft);text-decoration:none}
 footer a:hover{color:var(--ink);text-decoration:underline}
 footer .who{display:flex;align-items:center;gap:10px}
-#privacy{padding-top:clamp(24px,3vw,40px)}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(400px,90vw,520px)}.faqgrid{grid-template-columns:minmax(0,1fr)}.browser{transform:none}}
-@media(max-width:760px){.steps,.privacy,.split,.plans{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav .links{display:none}nav .cta{margin-left:auto}.stage{height:auto;display:flex;flex-direction:column;align-items:center}.stage canvas{position:relative;display:block;height:330px}.card{position:relative;width:100%;top:auto;right:auto;margin-top:4px;transform:none;animation:none}.hint{position:static;margin-top:18px}.hero{padding-bottom:110px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card li,.card li i{transition:none}*,*::before,*::after{animation:none!important}.hl path{stroke-dashoffset:0}.reveal{opacity:1;transform:none;transition:none}.browser{transform:none}}
+footer .who img{width:24px;height:24px}
+footer .legal{display:flex;gap:16px;flex-wrap:wrap}
+
+@media(max-width:1000px){
+  .lede{grid-column:1/7}.card{grid-column:8/13}
+  .pilot{grid-row:2;width:min(40vh,360px)}
+  .head h2,.head p{grid-column:1/-1}.head p{margin-top:16px}
+  .split>div:first-child,.split .browser{grid-column:1/-1}.split .browser{margin-top:40px}
+  .faqgrid .side,.faq{grid-column:1/-1}.faq{margin-top:32px}.faqgrid .side img{display:none}
+}
+@media(max-width:760px){
+  .top nav a:not(.keep){display:none}
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;padding-top:96px}
+  .lede,.title,.hero .cta,.pilot{grid-column:1}
+  .lede{max-width:none}
+  .card{display:none}
+  .pilot{grid-row:2;width:min(36svh,80vw);margin-block:12px}
+  .title{grid-row:3;line-height:.9}
+  .title .l2{text-align:left}
+  .hero .cta{grid-row:4;justify-self:stretch;margin-top:24px}
+  .steps,.privacy,.plans{grid-template-columns:minmax(0,1fr)}
+  .steps{gap:44px}
+  .endcard{flex-direction:column-reverse;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .pre{display:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .w>*,.js .fade,.reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="m" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffcf2e"/><path d="M17 34l10 10 21-24" fill="none" stroke="#121633" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 20l9-6-3 10z" fill="#ff4d4d"/></symbol>
   <symbol id="t" viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#top"><svg class="mark"><use href="#m"/></svg>TodoPilot</a>
-    <div class="links"><a href="#how">How it works</a><a href="#chrome">In your Chrome</a><a href="#pricing">Pricing</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></div>
-    <a class="btn sun cta" href="#pricing">See pricing</a>
-  </div>
-</nav>
+<div class="pre" aria-hidden="true"><img src="/todopilot/img/pilot-head.webp" alt=""></div>
 
-<header class="hero band" id="top">
+<header class="top">
   <div class="wrap">
-    <div>
-      <span class="eyebrow"><b>NEW</b>A to-do list for Chrome that works with Claude</span>
-      <h1>Your to&#8209;dos, on <span class="hl">autopilot.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C70 4 180 2 296 10"/></svg></span></h1>
-      <p class="lede">TodoPilot is a to-do list beside every page. Save a page, a link or a thought. When you want, hand it to Claude, and Claude does it in your own Chrome, then ticks it off.</p>
-      <span class="btn sun" aria-disabled="true"><span class="dot"></span>Coming soon to Chrome</span>
-      <small>Free to install. Uses your own Claude account.</small>
-      <div class="trust"><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#ffcf2e"/><path d="M4.6 8.3l2.2 2.2 4.4-4.8" fill="none" stroke="#121633" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Free to install</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#ffcf2e"/><path d="M4.6 8.3l2.2 2.2 4.4-4.8" fill="none" stroke="#121633" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Uses your own Claude account</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#ffcf2e"/><path d="M4.6 8.3l2.2 2.2 4.4-4.8" fill="none" stroke="#121633" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Asks before it acts</span></div>
-    </div>
-    <div class="stage" id="stage">
-      <canvas id="bot" tabindex="0" aria-label="The TodoPilot mascot, a little pilot. Click it to tick off the next to-do."></canvas>
-      <div class="card" aria-live="polite">
-        <h3>Tonight <span id="left">4 left</span></h3>
-        <ul id="list"></ul>
-      </div>
-      <p class="hint">Tap the pilot to fly the next one</p>
-    </div>
+    <a class="logo fade" href="#top"><img class="icon" src="/todopilot/img/logo-64.png" alt="">TodoPilot</a>
+    <nav class="fade" style="--d:.1s"><a href="#how">How it works</a><a class="keep" href="#pricing">Pricing</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
   </div>
-  <svg class="skyline" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
-    <path class="back" d="M0 70c60-40 140-40 190 0 40-50 130-55 180-10 50-45 150-40 190 10 50-40 140-45 190 0 40-35 120-40 170 5 50-50 150-50 200 0 40-30 110-30 160 10 60-40 120-30 160 0V130H0z"/>
-    <path class="front" d="M0 100c50-34 120-34 160 0 40-40 120-44 170-4 40-36 120-36 160 6 50-40 140-42 190 0 40-30 110-34 160 4 50-40 140-40 190 0 40-30 110-30 150 4 50-30 110-30 160-6 40-12 100-12 100-12V130H0z"/>
-  </svg>
 </header>
+
+<main>
+<section class="hero" id="top">
+  <p class="lede fade" style="--d:.55s"><b>A to-do list beside every page in Chrome.</b> Hand a to-do to Claude, and it gets done in your own browser, then ticked off.</p>
+
+  <div class="card fade" style="--d:.75s" aria-live="polite">
+    <h3>Tonight <span id="left">4 left</span></h3>
+    <ul id="list"></ul>
+  </div>
+
+  <button class="pilot fade" id="pilot" type="button" style="--d:.3s" aria-label="The TodoPilot mascot. Press to tick off the next to-do.">
+    <img class="on" data-pose="wave" src="/todopilot/img/pilot-wave.webp" alt="" width="383" height="382">
+    <img data-pose="thumbs" src="/todopilot/img/pilot-thumbs.webp" alt="" width="349" height="379">
+    <img data-pose="clipboard" src="/todopilot/img/pilot-clipboard.webp" alt="" width="346" height="382">
+  </button>
+
+  <h1 class="title"><span class="l1"><span class="w"><span style="--d:.05s">Your</span></span> <span class="w"><span style="--d:.13s">to&#8209;dos,</span></span></span><span class="l2"><span class="w"><span style="--d:.21s">on</span></span> <span class="w"><em style="--d:.29s">autopilot.</em></span></span></h1>
+
+  <span class="btn primary cta fade" style="--d:.9s" aria-disabled="true"><span class="dot"></span>Coming soon to Chrome</span>
+</section>
 
 <section class="band" id="how">
   <div class="wrap">
-    <div class="head"><span class="kicker">How it works</span><h2>Three steps, then it's off your mind</h2></div>
+    <div class="head"><h2>Three steps, then it's <em>off your mind</em></h2></div>
     <div class="steps">
       <div class="step reveal">
-        <svg viewBox="0 0 300 170" role="img" aria-label="A web page being saved into the list">
-          <rect width="300" height="170" fill="#2a3bff"/>
-          <rect x="24" y="22" width="150" height="126" rx="12" fill="#fff"/>
-          <rect x="24" y="22" width="150" height="22" rx="12" fill="#e3e6ff"/>
-          <rect x="38" y="58" width="96" height="10" rx="5" fill="#c3c7e0"/><rect x="38" y="78" width="120" height="8" rx="4" fill="#e3e6ff"/><rect x="38" y="94" width="110" height="8" rx="4" fill="#e3e6ff"/><rect x="38" y="110" width="80" height="8" rx="4" fill="#e3e6ff"/>
-          <path d="M184 84h40" stroke="#ffcf2e" stroke-width="6" stroke-linecap="round"/><path d="M214 72l12 12-12 12" fill="none" stroke="#ffcf2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="258" cy="84" r="24" fill="#fff"/><path d="M258 72v24M246 84h24" stroke="#2a3bff" stroke-width="6" stroke-linecap="round"/>
+        <svg viewBox="0 0 300 190" role="img" aria-label="A web page being saved into the list">
+          <rect width="300" height="190" fill="#eef1ff"/>
+          <rect x="24" y="32" width="150" height="126" rx="12" fill="#fff" stroke="#d9ddf3" stroke-width="2"/>
+          <rect x="38" y="50" width="60" height="8" rx="4" fill="#d9ddf3"/>
+          <rect x="38" y="72" width="96" height="10" rx="5" fill="#c9cfee"/><rect x="38" y="92" width="120" height="8" rx="4" fill="#e3e6f6"/><rect x="38" y="108" width="110" height="8" rx="4" fill="#e3e6f6"/><rect x="38" y="124" width="80" height="8" rx="4" fill="#e3e6f6"/>
+          <path d="M186 94h36" stroke="#2f4bff" stroke-width="5" stroke-linecap="round"/><path d="M212 83l11 11-11 11" fill="none" stroke="#2f4bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="258" cy="94" r="24" fill="#2f4bff"/><path d="M258 83v22M247 94h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
         </svg>
-        <span class="num">1</span>
-        <h3>Save it</h3>
+        <h3><span>01</span>Save it</h3>
         <p>Type it, say it, or press Alt+Shift+B on any page. Right-click a link or some text to save that. Pick tonight, this week, or a date.</p>
       </div>
       <div class="step reveal">
-        <svg viewBox="0 0 300 170" role="img" aria-label="A to-do being swiped right to the mascot">
-          <rect width="300" height="170" fill="#2a3bff"/>
-          <rect x="20" y="62" width="176" height="46" rx="14" fill="#fff"/>
-          <circle cx="44" cy="85" r="10" fill="none" stroke="#c3c7e0" stroke-width="3"/>
-          <rect x="64" y="80" width="110" height="10" rx="5" fill="#c3c7e0"/>
-          <path d="M120 128h70" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
-          <circle cx="248" cy="88" r="36" fill="#ffcf2e"/><path d="M213 82a35 35 0 0 1 70 0c-12-8-58-8-70 0z" fill="#8a4b2a"/><circle cx="238" cy="66" r="7" fill="#9fd8ff" stroke="#3a2a22" stroke-width="3"/><circle cx="258" cy="66" r="7" fill="#9fd8ff" stroke="#3a2a22" stroke-width="3"/><path d="M220 116q28 10 56 0l14 10" fill="none" stroke="#ff4d4d" stroke-width="7" stroke-linecap="round"/><ellipse cx="236" cy="78" rx="4" ry="6" fill="#121633"/><ellipse cx="258" cy="78" rx="4" ry="6" fill="#121633"/>
-          <path d="M234 92l8 8 16-16" fill="none" stroke="#121633" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <ellipse cx="248" cy="132" rx="30" ry="5" fill="#1a27c9"/>
+        <svg viewBox="0 0 300 190" role="img" aria-label="A to-do being swiped right to the pilot">
+          <rect width="300" height="190" fill="#eef1ff"/>
+          <rect x="20" y="72" width="160" height="46" rx="14" fill="#fff" stroke="#d9ddf3" stroke-width="2"/>
+          <circle cx="44" cy="95" r="9" fill="none" stroke="#c9cfee" stroke-width="3"/>
+          <rect x="62" y="90" width="98" height="10" rx="5" fill="#c9cfee"/>
+          <path d="M60 140h110" stroke="#2f4bff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+          <image href="/todopilot/img/pilot-head.webp" x="186" y="46" width="100" height="82"/>
         </svg>
-        <span class="num">2</span>
-        <h3>Hand it off</h3>
+        <h3><span>02</span>Hand it off</h3>
         <p>Swipe right or tap the bolt. Claude opens with the to-do ready. You press send. Nothing starts without you.</p>
       </div>
       <div class="step reveal">
-        <svg viewBox="0 0 300 170" role="img" aria-label="The to-do ticked off with Claude's answer">
-          <rect width="300" height="170" fill="#2a3bff"/>
-          <rect x="24" y="30" width="252" height="110" rx="14" fill="#fff"/>
-          <circle cx="52" cy="62" r="12" fill="#2a3bff"/><path d="M46 62.5l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="74" y="56" width="130" height="10" rx="5" fill="#c3c7e0"/>
-          <rect x="40" y="88" width="220" height="38" rx="10" fill="#fff7d6"/>
-          <rect x="52" y="98" width="150" height="8" rx="4" fill="#f0b400"/><rect x="52" y="112" width="100" height="7" rx="3.5" fill="#f5d77a"/>
+        <svg viewBox="0 0 300 190" role="img" aria-label="The to-do ticked off with Claude's answer">
+          <rect width="300" height="190" fill="#eef1ff"/>
+          <rect x="24" y="40" width="252" height="110" rx="14" fill="#fff" stroke="#d9ddf3" stroke-width="2"/>
+          <circle cx="52" cy="72" r="12" fill="#2f4bff"/><path d="M46 72.5l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="74" y="66" width="130" height="10" rx="5" fill="#c9cfee"/>
+          <rect x="40" y="98" width="220" height="38" rx="10" fill="#f5f6fb"/>
+          <rect x="52" y="108" width="150" height="8" rx="4" fill="#2f4bff" fill-opacity=".55"/><rect x="52" y="122" width="100" height="7" rx="3.5" fill="#c9cfee"/>
         </svg>
-        <span class="num">3</span>
-        <h3>It's done</h3>
+        <h3><span>03</span>It's done</h3>
         <p>Claude shows each step in your list as it works, then ticks the to-do off with the answer: a price, a link, a booking found.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band yellow" id="chrome">
+<section class="band soft" id="chrome">
   <div class="wrap split">
     <div>
-      <span class="kicker">In your Chrome</span>
-      <h2>Works in your Chrome, with your logins</h2>
-      <p style="margin-top:16px;font-size:18px;max-width:34em">No second browser, no new passwords. TodoPilot opens its tabs in a yellow "TodoPilot" group so you can watch every click, and you can close them any time.</p>
+      <h2>Works in your Chrome, with <em>your logins</em></h2>
+      <p>No second browser, no new passwords. TodoPilot opens its tabs in a yellow "TodoPilot" group so you can watch every click, and you can close them any time.</p>
       <ul class="rules">
-        <li><i><svg width="16" height="16"><use href="#t"/></svg></i>Asks you first before it pays, books, sends or deletes anything.</li>
-        <li><i><svg width="16" height="16"><use href="#t"/></svg></i>Only works on to-dos you hand it. Your other tabs are left alone.</li>
-        <li><i><svg width="16" height="16"><use href="#t"/></svg></i>Can't touch browser settings or Chrome Web Store pages.</li>
+        <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Asks you first before it pays, books, sends or deletes anything.</li>
+        <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Only works on to-dos you hand it. Your other tabs are left alone.</li>
+        <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Can't touch browser settings or Chrome Web Store pages.</li>
       </ul>
     </div>
     <div class="browser reveal" aria-label="Example of TodoPilot working in a tab group">
       <div class="bar"><i></i><i></i><i></i><span>shop.example.com/standing-desks</span></div>
       <div class="tabs">
-      <div class="tabbar"><span class="tab">Inbox</span><span class="grp">TodoPilot</span><span class="tab on">Desks under $300</span><span class="tab">Reviews</span></div>
-      <div class="log">
-        <div><span>9:41 pm</span>Searching for standing desks under $300</div>
-        <div><span>9:42 pm</span>Comparing 3 desks: size, weight limit, reviews</div>
-        <div><span>9:43 pm</span>Best pick found, adding the link to your to-do</div>
-        <div class="ask"><b>Add it to your cart?</b><button class="mini" type="button">Yes, add it</button></div>
+        <div class="tabbar"><span class="tab">Inbox</span><span class="grp">TodoPilot</span><span class="tab on">Desks under $300</span><span class="tab">Reviews</span></div>
+        <div class="log">
+          <div><span>9:41 pm</span>Searching for standing desks under $300</div>
+          <div><span>9:42 pm</span>Comparing 3 desks: size, weight limit, reviews</div>
+          <div><span>9:43 pm</span>Best pick found, adding the link to your to-do</div>
+          <div class="ask"><b>Add it to your cart?</b><button class="mini" type="button">Yes, add it</button></div>
+        </div>
       </div>
-    </div>
     </div>
   </div>
 </section>
 
 <section class="band" id="pricing">
   <div class="wrap">
-    <div class="head"><span class="kicker">Pricing</span><h2>Simple pricing</h2></div>
+    <div class="head"><h2>Simple <em>pricing</em></h2><p>You need your own Claude account to hand off to-dos. TodoPilot doesn't include a Claude plan.</p></div>
     <div class="plans">
       <div class="plan reveal">
         <h3>Free</h3>
@@ -340,7 +335,6 @@ footer .who{display:flex;align-items:center;gap:10px}
         <span class="btn ghost" aria-disabled="true">Coming soon to Chrome</span>
       </div>
       <div class="plan pro reveal">
-        <span class="badge">Save 25% yearly</span>
         <h3>Pro</h3>
         <div class="price">$4 <span>/ month</span></div>
         <small>or $36 a year (save 25%)</small>
@@ -350,27 +344,27 @@ footer .who{display:flex;align-items:center;gap:10px}
           <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Your list backed up and synced</li>
         </ul>
         <small>Unlocked in the extension right after you pay. Cancel any time.</small>
-        <span class="btn sun" aria-disabled="true">Pro coming soon</span>
+        <span class="btn primary" aria-disabled="true">Pro coming soon</span>
       </div>
     </div>
-    <p class="note">Prices in US dollars. Payments are handled by Dodo Payments, who may add sales tax or VAT for your country. Full refund within 14 days, see the <a href="/todopilot/refund/">refund policy</a>. You need your own Claude account to hand off to-dos; TodoPilot doesn't include a Claude plan.</p>
+    <p class="note">Prices in US dollars. Payments are handled by Dodo Payments, who may add sales tax or VAT for your country. Full refund within 14 days, see the <a href="/todopilot/refund/">refund policy</a>.</p>
   </div>
 </section>
-<section class="band" id="privacy">
+
+<section class="band" id="privacy" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><span class="kicker">Privacy</span><h2>Your list stays yours</h2></div>
+    <div class="head"><h2>Your list <em>stays yours</em></h2><p>Read the full <a href="/todopilot/privacy/">privacy policy</a>.</p></div>
     <div class="privacy">
-      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>On this computer first</h3><p>Your to-dos are kept in Chrome on this computer. Nothing leaves it until you choose to connect Claude.</p></div>
-      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/><path d="M10 13.5l1.8 1.8 3.4-3.6"/></svg></span><h3>Synced only when you connect</h3><p>When you connect Claude, your to-dos are copied to the TodoPilot server so Claude can read them and tick them off. No ads, and your list is never sold.</p></div>
-      <div class="reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><h3>Claude is yours</h3><p>TodoPilot doesn't run AI on its own servers. Your own Claude account does the work, under your own plan and settings.</p></div>
+      <div class="reveal"><h3>On this computer first</h3><p>Your to-dos are kept in Chrome on this computer. Nothing leaves it until you choose to connect Claude.</p></div>
+      <div class="reveal"><h3>Synced only when you connect</h3><p>When you connect Claude, your to-dos are copied to the TodoPilot server so Claude can read them and tick them off. No ads, and your list is never sold.</p></div>
+      <div class="reveal"><h3>Claude is yours</h3><p>TodoPilot doesn't run AI on its own servers. Your own Claude account does the work, under your own plan and settings.</p></div>
     </div>
-    <p class="note">Read the full <a href="/todopilot/privacy/">privacy policy</a>.</p>
   </div>
 </section>
 
 <section class="band" id="faq" style="padding-top:0">
   <div class="wrap faqgrid">
-    <div class="side"><span class="kicker">FAQ</span><h2>Questions</h2><p>Something not covered here? Write to <a href="/todopilot/contact/">us</a>.</p></div>
+    <div class="side"><h2>Questions</h2><p>Something not covered here? Write to <a href="/todopilot/contact/">us</a>.</p><img src="/todopilot/img/pilot-clipboard.webp" alt="" width="346" height="382" loading="lazy"></div>
     <div class="faq">
       <details open><summary>Do I need Claude?</summary><p>For the list, no: saving, dates and ticking off work on their own. To hand a to-do off, yes, your own Claude account. With Pro you also connect TodoPilot to Claude once, under Settings, Connectors, so Claude can read your list and tick to-dos off.</p></details>
       <details><summary>Does it start tasks by itself?</summary><p>No. You hand a to-do off, Claude opens with it ready, and you press send. TodoPilot never starts work you didn't ask for.</p></details>
@@ -381,32 +375,36 @@ footer .who{display:flex;align-items:center;gap:10px}
   </div>
 </section>
 
-<section class="band end" style="padding-top:0">
+<section class="band" style="padding-top:0">
   <div class="wrap endcard reveal">
-    <div><h2>Set the course. Sit back.</h2><p>TodoPilot for Chrome is coming soon.</p></div>
-    <svg class="bigmark" viewBox="0 0 64 64" aria-hidden="true"><use href="#m"/></svg>
+    <div><h2>Set the course. <em>Sit back.</em></h2><p>TodoPilot for Chrome is coming soon.</p></div>
+    <img src="/todopilot/img/pilot-thumbs.webp" alt="" width="349" height="379" loading="lazy">
   </div>
 </section>
+</main>
 
-<footer class="band" style="padding-block:24px">
-  <div class="wrap"><span class="who"><svg class="mark" style="width:22px;height:22px"><use href="#m"/></svg>TodoPilot for Chrome · by Raman Thapa, Nepal</span><span class="legal"><a href="#pricing">Pricing</a><a href="/todopilot/terms/">Terms</a><a href="/todopilot/privacy/">Privacy</a><a href="/todopilot/refund/">Refunds</a><a href="/todopilot/contact/">Contact</a></span></div>
+<footer>
+  <div class="wrap"><span class="who"><img class="icon" src="/todopilot/img/logo-64.png" alt="">TodoPilot for Chrome · by Raman Thapa, Nepal</span><span class="legal"><a href="#pricing">Pricing</a><a href="/todopilot/terms/">Terms</a><a href="/todopilot/privacy/">Privacy</a><a href="/todopilot/refund/">Refunds</a><a href="/todopilot/contact/">Contact</a></span></div>
 </footer>
 
 <script>
 {
-const nav = document.querySelector('nav');
-const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+// header gets a background once you scroll
+const top = document.querySelector('.top');
+const onScroll = () => top.classList.toggle('scrolled', scrollY > 24);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// scroll reveal for the sections below
 const els = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window && !reduce) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
 } else els.forEach(el => el.classList.add('in'));
-}
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-{
+
+// demo list + pilot poses
 const todos = [
   ['Find a standing desk under $300', 'Best pick: link added'],
   ['Book a table for Friday, 4 people', 'Table found for 8 pm'],
@@ -415,163 +413,39 @@ const todos = [
 ];
 let doneN = 0;
 const list = document.getElementById('list'), left = document.getElementById('left');
+const pilot = document.getElementById('pilot'), poses = pilot.querySelectorAll('img');
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render() {
   list.innerHTML = todos.map(([t, r], i) => `<li class="${i < doneN ? 'done' : ''}"><i><svg width="12" height="12"><use href="#t"/></svg></i><div><b>${esc(t)}</b><em>${esc(r)}</em></div></li>`).join('');
   const n = todos.length - doneN;
   left.textContent = n ? `${n} left` : 'All done';
+  // wave to start, thumbs up when a to-do is done, clipboard while picking the next one
+  const pose = doneN === 0 ? 'wave' : (doneN === todos.length || doneN % 2) ? 'thumbs' : 'clipboard';
+  poses.forEach(img => img.classList.toggle('on', img.dataset.pose === pose));
 }
 render();
-function tickNext() { doneN = doneN >= todos.length ? 0 : doneN + 1; render(); }
-
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const canvas = document.getElementById('bot'), stage = document.getElementById('stage');
-let jump = -1;
-function poke() { if (jump < 0) { jump = 0; if (reduce) { tickNext(); jump = -1; } } }
-canvas.addEventListener('click', poke);
-canvas.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(); } });
-
-if (window.THREE) {
-  const T = THREE;
-  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
-  const scene = new T.Scene();
-  const cam = new T.PerspectiveCamera(30, 1, 0.1, 50);
-
-  scene.add(new T.HemisphereLight(0xffffff, 0x3348ff, 0.55));
-  const key = new T.DirectionalLight(0xffffff, 0.95);
-  key.position.set(-3, 5, 4); key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6;
-  Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
-  scene.add(key);
-  const rim = new T.DirectionalLight(0xbfc6ff, 0.6); rim.position.set(4, 2, -3); scene.add(rim);
-
-  const ground = new T.Mesh(new T.CircleGeometry(4, 48), new T.ShadowMaterial({ opacity: 0.28, color: 0x0a127a }));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -1.12; ground.receiveShadow = true; scene.add(ground);
-
-  const yellow = new T.MeshPhysicalMaterial({ color: 0xffcf2e, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.25 });
-  const deep = new T.MeshPhysicalMaterial({ color: 0xf0b400, roughness: 0.4, clearcoat: 0.5 });
-  const ink = new T.MeshStandardMaterial({ color: 0x121633, roughness: 0.25 });
-  const white = new T.MeshBasicMaterial({ color: 0xffffff });
-  const pink = new T.MeshStandardMaterial({ color: 0xff8fa8, roughness: 0.6, transparent: true, opacity: 0.8 });
-
-  const root = new T.Group(); scene.add(root);
-  const bot = new T.Group(); root.add(bot);
-  const R = 1;
-  const body = new T.Mesh(new T.SphereGeometry(R, 64, 48), yellow);
-  body.scale.set(1, 0.94, 1); body.castShadow = true; bot.add(body);
-
-  const onFace = (x, y, lift) => new T.Vector3(x, y, Math.sqrt(Math.max(0, (R + lift) ** 2 - x * x - y * y)));
-  const stick = (mesh, x, y, lift, sx, sy, sz) => {
-    const p = onFace(x, y * 0.94, lift); mesh.position.copy(p);
-    mesh.lookAt(p.clone().multiplyScalar(2)); mesh.scale.set(sx, sy, sz); bot.add(mesh); return mesh;
-  };
-  const eyes = [-0.3, 0.3].map(x => {
-    const e = stick(new T.Mesh(new T.SphereGeometry(0.1, 24, 16), ink), x, 0.26, -0.02, 0.9, 1.35, 0.55);
-    const h = new T.Mesh(new T.SphereGeometry(0.028, 12, 8), white); h.position.set(0.035, 0.05, 0.09); e.add(h);
-    return e;
-  });
-  [-0.56, 0.56].forEach(x => stick(new T.Mesh(new T.SphereGeometry(0.13, 24, 16), pink), x, -0.04, -0.01, 1, 0.62, 0.25));
-
-  const pts = [], poly = [[-0.34, -0.02], [-0.1, -0.27], [0.38, 0.17]];
-  for (let s = 0; s < 2; s++) for (let k = 0; k <= 20; k++) {
-    if (s && !k) continue;
-    const a = poly[s], b = poly[s + 1], f = k / 20;
-    pts.push(onFace(a[0] + (b[0] - a[0]) * f, (a[1] + (b[1] - a[1]) * f) * 0.94, 0.035));
-  }
-  const TS = 90, RS = 14;
-  const smileGeo = new T.TubeGeometry(new T.CatmullRomCurve3(pts, false, 'centripetal'), TS, 0.068, RS, false);
-  const smile = new T.Mesh(smileGeo, ink); bot.add(smile);
-  const caps = [0, pts.length - 1].map(i => { const c = new T.Mesh(new T.SphereGeometry(0.068, 16, 12), ink); c.position.copy(pts[i]); bot.add(c); return c; });
-  const drawSmile = f => { smileGeo.setDrawRange(0, Math.floor(TS * f) * RS * 6); caps[1].visible = f >= 1; caps[0].visible = f > 0; };
-
-  const arm = side => {
-    const pivot = new T.Group(); pivot.position.set(side * 0.9, -0.1, 0.05);
-    const m = new T.Mesh(new T.SphereGeometry(1, 24, 16), yellow); m.scale.set(0.16, 0.3, 0.16); m.position.set(side * 0.1, -0.22, 0); m.castShadow = true;
-    pivot.add(m); pivot.rotation.z = side * 0.45; bot.add(pivot); return pivot;
-  };
-  const armL = arm(-1), armR = arm(1);
-  const leather = new T.MeshStandardMaterial({ color: 0x8a4b2a, roughness: 0.55 });
-  const metal = new T.MeshStandardMaterial({ color: 0x3a2a22, roughness: 0.3, metalness: 0.4 });
-  const glass = new T.MeshPhysicalMaterial({ color: 0x9fd8ff, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.85 });
-  const red = new T.MeshStandardMaterial({ color: 0xff4d4d, roughness: 0.6, side: T.DoubleSide });
-  const cap = new T.Mesh(new T.SphereGeometry(R * 1.035, 56, 28, 0, Math.PI * 2, 0, Math.PI * 0.36), leather);
-  cap.scale.set(1, 0.94, 1); cap.rotation.x = -0.12; cap.castShadow = true; bot.add(cap);
-  [-1, 1].forEach(side => { const flap = new T.Mesh(new T.SphereGeometry(1, 24, 16), leather); flap.scale.set(0.09, 0.3, 0.22); flap.position.set(side * 0.97, 0.12, -0.02); flap.rotation.z = side * -0.15; bot.add(flap); });
-  const knob = new T.Mesh(new T.SphereGeometry(0.07, 16, 12), leather); knob.position.set(0, 0.96, -0.17); bot.add(knob);
-  const gog = new T.Group(); bot.add(gog);
-  [-0.21, 0.21].forEach(x => {
-    const p = onFace(x, 0.6 * 0.94, 0.06);
-    const ring = new T.Mesh(new T.TorusGeometry(0.15, 0.045, 12, 32), metal);
-    const lens = new T.Mesh(new T.CircleGeometry(0.15, 32), glass);
-    [ring, lens].forEach(m => { m.position.copy(p); m.lookAt(p.clone().multiplyScalar(2)); gog.add(m); });
-  });
-  const strap = new T.Mesh(new T.TorusGeometry(0.86, 0.035, 8, 64), metal);
-  strap.rotation.x = Math.PI / 2 - 0.42; strap.position.y = 0.5; bot.add(strap);
-  const scarf = new T.Mesh(new T.TorusGeometry(0.86, 0.1, 14, 56), red);
-  scarf.rotation.x = Math.PI / 2; scarf.position.y = -0.46; scarf.castShadow = true; bot.add(scarf);
-  const tailGeo = new T.PlaneGeometry(1.1, 0.24, 16, 1);
-  tailGeo.translate(0.55, 0, 0);
-  const tail = new T.Mesh(tailGeo, red); tail.position.set(0.55, -0.5, -0.6); tail.rotation.y = -0.6; tail.castShadow = true; bot.add(tail);
-  const tailBase = tailGeo.attributes.position.array.slice();
-  const puff = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1 });
-  const clouds = [[-2.3, 1.5, -3, 1], [3.6, 1.8, -4, 1.3], [1.2, -0.3, -5, 0.9], [-1.4, 2.4, -6, 1.1]].map(([x, y, z, k]) => {
-    const g = new T.Group();
-    [[0, 0, 0.5], [0.45, 0.08, 0.38], [-0.45, 0.02, 0.36], [0.15, 0.3, 0.36]].forEach(([a, b, r]) => { const m = new T.Mesh(new T.SphereGeometry(r, 20, 14), puff); m.position.set(a, b, 0); g.add(m); });
-    g.position.set(x, y, z); g.scale.setScalar(k); scene.add(g); return g;
-  });
-  [-0.38, 0.38].forEach(x => { const f = new T.Mesh(new T.SphereGeometry(1, 24, 16), deep); f.scale.set(0.24, 0.12, 0.3); f.position.set(x, -0.95, 0.12); f.castShadow = true; root.add(f); });
-
-  let W = 1, H = 1, baseY = 0;
-  const size = () => {
-    W = canvas.clientWidth; H = canvas.clientHeight;
-    renderer.setSize(W, H, false); cam.aspect = W / H;
-    const narrow = W < 520;
-    cam.position.set(0, 0.5, narrow ? 7.6 : 8.6);
-    cam.lookAt(0, 0, 0);
-    baseY = narrow ? -0.25 : -0.1;
-    root.position.set(narrow ? 0 : -0.75, baseY, 0);
-    ground.position.set(root.position.x, baseY - 1.12, 0);
-    cam.updateProjectionMatrix();
-  };
-  const ro = new ResizeObserver(size); ro.observe(canvas); size();
-
-  let px = 0, py = 0, lx = 0, ly = 0;
-  addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); px = ((e.clientX - r.left) / r.width - 0.4) * 2; py = ((e.clientY - r.top) / r.height - 0.5) * 2; }, { passive: true });
-
-  let smileF = 0, last = performance.now(), t0 = last, blinkAt = 2;
-  const ease = x => 1 - (1 - x) ** 3;
-  function frame(now) {
-    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
-    const t = (now - t0) / 1000;
-    lx += (Math.max(-1, Math.min(1, px)) - lx) * 0.08; ly += (Math.max(-1, Math.min(1, py)) - ly) * 0.08;
-    bot.rotation.y = lx * 0.45; bot.rotation.x = ly * 0.22;
-    const bob = Math.sin(t * 2.2);
-    bot.position.y = bob * 0.04; body.scale.y = 0.94 + bob * 0.012;
-    if (t < 2.6) { armR.rotation.z = 2.3 + Math.sin(t * 9) * 0.35; } else { armR.rotation.z += (0.45 + bob * 0.05 - armR.rotation.z) * 0.1; }
-    armL.rotation.z = -0.45 - bob * 0.05;
-    if (t > blinkAt) { const b = t - blinkAt; const s = b < 0.12 ? 1 - b / 0.12 * 0.9 : b < 0.24 ? 0.1 + (b - 0.12) / 0.12 * 0.9 : 1; eyes.forEach(e => e.scale.y = 1.35 * s); if (b > 0.24) blinkAt = t + 2.5 + Math.random() * 3; }
-    if (jump >= 0) {
-      jump += dt / 0.9; const j = Math.min(1, jump);
-      root.position.y = baseY + Math.sin(Math.PI * j) * 0.7;
-      root.rotation.y = ease(j) * Math.PI * 2;
-      smileF = Math.min(1, Math.max(0, (j - 0.25) / 0.6));
-      armL.rotation.z = -0.45 - Math.sin(Math.PI * j) * 1.6; armR.rotation.z = 0.45 + Math.sin(Math.PI * j) * 1.6;
-      if (jump >= 1) { jump = -1; root.rotation.y = 0; tickNext(); }
-    } else { smileF = Math.min(1, smileF + dt * 1.5); }
-    const ta = tail.geometry.attributes.position;
-    for (let i = 0; i < ta.count; i++) { const x = tailBase[i * 3]; ta.array[i * 3 + 2] = tailBase[i * 3 + 2] + Math.sin(x * 6 - t * 9) * 0.08 * x; ta.array[i * 3 + 1] = tailBase[i * 3 + 1] + Math.sin(x * 4 - t * 7) * 0.05 * x; }
-    ta.needsUpdate = true;
-    clouds.forEach((c, i) => { c.position.x += dt * (0.12 + i * 0.04); if (c.position.x > 6) c.position.x = -6; });
-    drawSmile(ease(smileF));
-    renderer.render(scene, cam);
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  if (reduce) { smileF = 1; frame(performance.now()); ro.disconnect(); new ResizeObserver(() => { size(); frame(performance.now()); }).observe(canvas); }
-  else requestAnimationFrame(frame);
+let timer;
+function tick() {
+  doneN = doneN >= todos.length ? 0 : doneN + 1;
+  render();
+  pilot.classList.remove('hop'); void pilot.offsetWidth; pilot.classList.add('hop');
+  schedule();
 }
+function schedule() { clearTimeout(timer); if (!reduce) timer = setTimeout(tick, 3400); }
+pilot.addEventListener('click', tick);
+document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : schedule());
+
+// preloader: at least ~1s, waits for fonts (max 2.5s), then slides up and the hero comes in
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const t0 = performance.now();
+Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(2500)])
+  .then(() => wait(reduce ? 0 : Math.max(0, 1000 - (performance.now() - t0))))
+  .then(() => {
+    scrollTo(0, 0);
+    document.body.classList.add('loaded');
+    setTimeout(() => { document.body.classList.add('ready'); setTimeout(schedule, 1200); }, reduce ? 0 : 380);
+    setTimeout(() => document.querySelector('.pre')?.remove(), 1400);
+  });
 }
 </script>
 </body>
