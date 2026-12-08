@@ -4,387 +4,234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TodoPilot for Chrome</title>
-<meta name="description" content="Save anything from the web as a to-do. Hand it off, and Claude does it in your own Chrome.">
+<meta name="description" content="Save a to-do from any page in Chrome. When you're ready, Claude does it in your own browser while you watch.">
 <link rel="icon" href="/todopilot/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/todopilot/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/todopilot/img/favicon-16.png">
 <link rel="apple-touch-icon" href="/todopilot/img/apple-touch-icon.png">
 <meta property="og:image" content="/todopilot/img/icon-512.png">
-<link rel="preload" as="image" href="/todopilot/img/pilot-wave.webp">
+<link rel="preload" as="image" href="/todopilot/img/art/wivenhoe-2200.webp" media="(min-width: 800px)">
+<link rel="preload" as="image" href="/todopilot/img/art/wivenhoe-1100.webp" media="(max-width: 799px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* TYPE   Instrument Serif (display) + Geist (text)
-   SIZES  exactly four: --f1 hero, --f2 section titles and prices, --f3 body, --f4 small
-   COLOUR plain: white / ink, with the mascot's cobalt and yellow as the only accents. No gradients.
-   HERO   full screen, lede top left, demo card top right, the pilot in the middle, title spread across the bottom.
-          Each ticked to-do switches the pilot's pose (wave, thumbs up, clipboard). */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b0f24);--ink:light-dark(#121633,#eef0ff);--soft:light-dark(#4d5275,#b4b8da);
-  --line:light-dark(#e4e6f2,#262b52);--panel:light-dark(#f5f6fb,#131939);--tint:light-dark(#eef1ff,#161d45);
-  --cob:#2f4bff;--accent:light-dark(#2f4bff,#9aa8ff);--sun:#ffcc33;
-  --f1:clamp(64px,10.4vw,172px);--f2:clamp(36px,4.4vw,64px);--f3:17px;--f4:14px;
-  --serif:"Instrument Serif",Georgia,serif;--sans:Geist,system-ui,sans-serif;
-  --ease:cubic-bezier(.16,1,.3,1);--pad:max(4vw,20px)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* TYPE   IBM Plex Sans, IBM Plex Mono for small labels and times
+   SIZES  four: 28 (hero), 20 (section heads), 17 (body), 14 (labels, notes)
+   COLOUR warm paper and ink; the pictures are public-domain landscape paintings with big skies
+   STORY  the page is one evening: things saved during the day get done at night */
+:root{color-scheme:light;
+  --paper:#f7f6f2;--card:#fff;--sunk:#eeece6;--ink:#1c1a17;--ink2:#4a4540;--muted:#6f6962;--line:#e3e0d8;--link:#2f6b5e;
+  --bar:rgb(247 246 242/.74);--glass:rgb(247 246 242/.62);
+  --shadow:0 1px 2px rgb(40 30 15/.06),0 8px 24px -12px rgb(40 30 15/.18);
+  --f1:28px;--f2:20px;--f3:17px;--f4:14px;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--pad:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f3)/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:.95;margin:0;text-wrap:balance}
-h2{font-size:var(--f2)}
-h2 em,h1 em{color:var(--accent)}
-h3{font:600 var(--f3)/1.3 var(--sans);margin:0}
-em{font-style:italic}
-p{margin:0}
-a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--f3)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h2{font-size:var(--f2);font-weight:600;letter-spacing:-.015em}
+a{color:var(--link);text-underline-offset:3px}
 img{display:block;max-width:100%}
-.wrap{max-width:1340px;margin-inline:auto}
-.band{padding:clamp(72px,10vw,140px) var(--pad)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:500 var(--f3) var(--sans);text-decoration:none;white-space:nowrap}
-.btn:focus-visible,a:focus-visible,.pilot:focus-visible{outline:3px solid var(--cob);outline-offset:4px}
-.primary{background:var(--cob);color:#fff}
-.sun{background:var(--sun);color:#121633}
-.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.icon{border-radius:22%}
+.wrap{max-width:1024px;margin-inline:auto}
+.label{font:500 var(--f4)/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font:500 var(--f3) var(--sans);text-decoration:none;white-space:nowrap;border:1px solid transparent}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.light{background:var(--glass);color:var(--ink);border-color:rgb(28 26 23/.18);backdrop-filter:blur(6px)}
+.btn.light:hover{background:var(--paper)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 
-/* ---- preloader ---- */
+/* preloader */
 .pre{display:none}
-.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:50;background:var(--bg);transition:transform .9s cubic-bezier(.76,0,.24,1);animation:preSafe 0s 6s forwards}
-.pre img{width:110px;height:auto;animation:popIn .7s var(--ease) both}
-.loaded .pre{transform:translateY(-100%)}
-@keyframes popIn{0%{transform:scale(0) rotate(-12deg)}60%{transform:scale(1.08) rotate(3deg)}100%{transform:none}}
-@keyframes preSafe{to{visibility:hidden}}
-.js body:not(.loaded){overflow:hidden}
+.js .pre{display:grid;place-items:center;position:fixed;inset:0;z-index:50;background:var(--paper);transition:opacity .6s ease,visibility .6s;animation:preSafe 0s 5s forwards}
+.pre img{width:84px;animation:popIn .7s var(--ease) both}
+.loaded .pre{opacity:0;visibility:hidden}
+@keyframes popIn{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:none}}
+@keyframes preSafe{to{opacity:0;visibility:hidden}}
 
-/* ---- header ---- */
-.top{position:fixed;inset:0 0 auto;z-index:20;padding:18px var(--pad);transition:background .3s,padding .3s,box-shadow .3s}
-.top .wrap{display:flex;align-items:center;gap:28px}
-.top.scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-block:12px;box-shadow:0 1px 0 var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
-.logo img{width:30px;height:30px}
-.top nav{margin-left:auto;display:flex;gap:28px}
-.top nav a{text-decoration:none;color:var(--soft);transition:color .2s}
-.top nav a:hover{color:var(--ink)}
+/* header: one floating bar */
+.bar{position:fixed;top:14px;left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% - 24px);z-index:20;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;background:var(--bar);border:1px solid rgb(255 255 255/.55);border-radius:14px;box-shadow:var(--shadow);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);white-space:nowrap}
+.bar .logo{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:10px}
+.bar .logo img{flex:none;width:24px;height:24px;border-radius:6px}
+.bar nav a{color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:8px}
+.bar nav a:hover{background:rgb(28 26 23/.06);color:var(--ink)}
+.bar .btn{min-height:36px;padding:0 14px;font-size:var(--f4);margin-left:6px}
 
-/* ---- hero ---- */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;column-gap:20px;padding:120px var(--pad) clamp(28px,3.4vw,52px);overflow:hidden}
-.lede{grid-column:1/5;grid-row:1;max-width:27ch;color:var(--soft)}
-.lede b{color:var(--ink);font-weight:600}
-.card{grid-column:9/13;grid-row:1;justify-self:end;width:min(300px,100%);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:16px 18px 8px;box-shadow:0 24px 50px -30px rgb(18 22 51/.35);font-size:var(--f4)}
-.card h3{display:flex;justify-content:space-between;align-items:baseline}
-.card h3 span{font:500 var(--f4) var(--sans);color:var(--accent)}
-.card ul{list-style:none;margin:8px 0 0;padding:0}
-.card li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);line-height:1.35;transition:color .3s}
-.card li i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:background .25s,border-color .25s}
+/* hero: painting behind, sky for the words, land below */
+.hero{position:relative;min-height:min(100svh,940px);padding:clamp(130px,18vh,190px) var(--pad) 0;overflow:hidden;isolation:isolate}
+.art{position:absolute;inset:0;z-index:-2}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(1.04) saturate(1.05);opacity:0;transition:opacity 2.4s ease;transform:scale(1.04)}
+.art img.on{opacity:1;animation:drift 22s linear both}
+@keyframes drift{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(247 246 242/.78) 0%,rgb(247 246 242/.5) 34%,rgb(247 246 242/0) 58%,rgb(247 246 242/0) 82%,var(--paper) 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.hero h1{font-size:var(--f1);font-weight:500;line-height:1.4;letter-spacing:-.012em;text-wrap:pretty}
+.hero h1 b{font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* the "Tonight" card */
+.card{position:relative;background:var(--glass);border:1px solid rgb(255 255 255/.6);border-radius:14px;padding:18px 20px 10px;box-shadow:var(--shadow);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
+.card-top{display:flex;justify-content:space-between;align-items:center;padding-right:84px}
+.card ul{list-style:none;margin:12px 0 0;padding:0}
+.card li{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgb(28 26 23/.1);line-height:1.4}
+.card li i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:1.5px solid rgb(28 26 23/.35);display:grid;place-items:center;transition:background .25s,border-color .25s}
 .card li i svg{opacity:0}
-.card li.done{color:var(--soft)}
-.card li.done b{text-decoration:line-through}
-.card li.done i{background:var(--cob);border-color:var(--cob);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
-.card li.done i svg{opacity:1}
 .card li b{font-weight:500;display:block}
-.card li em{font-style:normal;color:var(--accent);display:none}
-.card li.done em{display:block}
+.card li small{display:none;font-size:var(--f4);color:var(--link)}
+.card li.done b{color:var(--muted);text-decoration:line-through}
+.card li.done small{display:block}
+.card li.done i{background:var(--link);border-color:var(--link);animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.card li.done i svg{opacity:1}
 @keyframes pop{from{transform:scale(.4)}}
-.pilot{grid-column:4/10;grid-row:1/3;justify-self:center;align-self:center;position:relative;width:min(44vh,400px);aspect-ratio:1;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pilot::before{content:"";position:absolute;inset:6%;border-radius:50%;background:var(--tint);z-index:-1}
-.pilot img{position:absolute;inset:0;margin:auto;width:86%;height:86%;object-fit:contain;opacity:0;transform:scale(.9) translateY(10px);transition:opacity .35s ease,transform .6s var(--ease)}
+.pilot{position:absolute;top:-58px;right:-6px;width:92px;height:96px;border:0;padding:0;background:none;cursor:pointer}
+.pilot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(6px) scale(.92);transition:opacity .3s,transform .5s var(--ease)}
 .pilot img.on{opacity:1;transform:none}
-.pilot.hop img.on{animation:hop .6s var(--ease)}
-@keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-14%) rotate(-4deg)}70%{transform:translateY(2%) scale(1.03,.97)}100%{transform:none}}
-.title{grid-column:1/-1;grid-row:3;font-size:var(--f1);line-height:.88;pointer-events:none}
-.title .l1,.title .l2{display:block}
-.title .l2{text-align:right}
-.hero .cta{grid-column:1/6;grid-row:3;align-self:end;justify-self:start;margin-bottom:.4vw;z-index:1}
-.hero .cta .dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.7;animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.2;transform:scale(.7)}}
+.pilot.hop img.on{animation:hop .55s var(--ease)}
+@keyframes hop{40%{transform:translateY(-14px) rotate(-5deg)}75%{transform:translateY(2px) scale(1.04,.96)}}
 
-/* ---- reveal after preloader ---- */
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .16em .04em;margin:0 -.12em -.16em -.04em}
-.w>*{display:inline-block;transform:translateY(112%) rotate(4deg);transform-origin:0 100%;transition:transform 1.3s var(--ease) var(--d,0s)}
-.ready .w>*{transform:none}
-.js .fade{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
-.ready .fade{opacity:1;transform:none}
-.js .pilot.fade{transform:scale(.6)}
-.ready .pilot.fade{transform:none;transition:opacity .6s ease .35s,transform 1s cubic-bezier(.3,1.5,.5,1) .35s}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+/* sections */
+main{padding:0 var(--pad)}
+.sec{padding:clamp(56px,8vw,96px) 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec-head p{color:var(--muted);font-size:var(--f4)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start}
 
-/* ---- sections ---- */
-.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
-.head h2{grid-column:1/8}
-.head p{grid-column:9/13;color:var(--soft)}
-.head p a{color:var(--accent)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.step svg{width:100%;height:auto;display:block;border-radius:20px;margin-bottom:22px}
-.step h3{display:flex;gap:12px;align-items:baseline}
-.step h3 span{color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
-.step p{color:var(--soft);margin-top:8px;max-width:36ch}
-.soft{background:var(--panel)}
-.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:center}
-.split>div:first-child{grid-column:1/6}
-.split .browser{grid-column:7/13}
-.split p{margin-top:20px;color:var(--soft);max-width:34em}
-.rules{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.rules li{display:flex;gap:14px;align-items:flex-start}
-.rules li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--cob);display:grid;place-items:center}
-.browser{background:#fff;border:1px solid #e4e6f2;border-radius:18px;box-shadow:0 30px 60px -36px rgb(18 22 51/.4);overflow:hidden;font-size:var(--f4);color:#121633}
-.browser .bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:#f5f6fb;border-bottom:1px solid #e7e9f3}
-.browser .bar i{width:11px;height:11px;border-radius:50%;background:#d5d8e8}
-.browser .bar span{margin-left:12px;flex:1;background:#fff;border-radius:8px;padding:5px 12px;color:#5a5f80;box-shadow:inset 0 0 0 1px #e7e9f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tabs{padding:16px}
-.tabbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.tab{padding:7px 12px;border-radius:10px 10px 0 0;background:#eef0f7;color:#4d5275;white-space:nowrap}
-.tab.on{background:#fff;color:#121633;box-shadow:inset 0 2px 0 var(--cob)}
-.grp{background:var(--sun);font-weight:600;border-radius:8px;padding:4px 10px}
-.log{margin-top:12px;border-top:1px solid #eceef7;padding-top:12px;display:grid;gap:8px}
-.log div{display:flex;gap:10px;align-items:baseline}
-.log span{flex:none;color:#4d5275;width:4.8em;font-variant-numeric:tabular-nums}
-.ask{background:#f5f6fb;border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:inset 0 0 0 1px #e4e6f2}
-.ask b{font-weight:600}
-.mini{min-height:36px;padding:0 14px;font:600 var(--f4) var(--sans);border-radius:999px;border:0;background:var(--cob);color:#fff}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.plan{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:16px}
-.plan.pro{border:2px solid var(--cob)}
-.plan .price{font:400 var(--f2)/1 var(--serif)}
-.plan .price span{font:400 var(--f3) var(--sans);color:var(--soft)}
-.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.plan li{display:flex;gap:10px;align-items:flex-start}
-.plan li i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--cob);display:grid;place-items:center;margin-top:1px}
-.plan small{color:var(--soft);font-size:var(--f4)}
-.plan .btn{align-self:flex-start;margin-top:auto}
-.note{color:var(--soft);margin-top:28px;font-size:var(--f4);max-width:80ch}
-.note a{color:var(--accent)}
-.privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.privacy div{border-top:1px solid var(--line);padding-top:22px}
-.privacy p{color:var(--soft);margin-top:8px}
-.faqgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;align-items:start}
-.faqgrid .side{grid-column:1/5}
-.faqgrid .side p{color:var(--soft);margin-top:18px}
-.faqgrid .side a{color:var(--accent);font-weight:500}
-.faqgrid .side img{width:min(220px,60%);margin-top:32px}
-.faq{grid-column:6/13}
-details{border-top:1px solid var(--line);padding:20px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:400;transition:transform .3s,background .2s}
-details[open] summary::after{transform:rotate(45deg);background:var(--cob);color:#fff}
-details p{color:var(--soft);margin-top:10px;max-width:62ch}
-.endcard{border-radius:32px;background:var(--cob);color:#fff;padding:clamp(36px,6vw,88px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.endcard h2 em{color:#fff}
-.endcard p{color:#fff;opacity:.85;margin-top:14px}
-.endcard img{width:clamp(140px,18vw,240px);height:auto;flex:none}
-footer{border-top:1px solid var(--line);color:var(--soft);font-size:var(--f4);padding:24px var(--pad)}
-footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
-footer a{color:var(--soft);text-decoration:none}
-footer a:hover{color:var(--ink);text-decoration:underline}
-footer .who{display:flex;align-items:center;gap:10px}
-footer .who img{width:24px;height:24px}
-footer .legal{display:flex;gap:16px;flex-wrap:wrap}
+/* the evening */
+.story{list-style:none;margin:0;padding:0}
+.story li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.story time{font:500 var(--f4)/1.75 var(--mono);color:var(--muted);white-space:nowrap}
+.story b{font-weight:600;display:block}
+.story span{color:var(--ink2)}
 
-@media(max-width:1000px){
-  .lede{grid-column:1/7}.card{grid-column:8/13}
-  .pilot{grid-row:2;width:min(40vh,360px)}
-  .head h2,.head p{grid-column:1/-1}.head p{margin-top:16px}
-  .split>div:first-child,.split .browser{grid-column:1/-1}.split .browser{margin-top:40px}
-  .faqgrid .side,.faq{grid-column:1/-1}.faq{margin-top:32px}.faqgrid .side img{display:none}
-}
-@media(max-width:760px){
-  .top nav a:not(.keep){display:none}
-  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto auto;padding-top:96px}
-  .lede,.title,.hero .cta,.pilot{grid-column:1}
-  .lede{max-width:none}
-  .card{display:none}
-  .pilot{grid-row:2;width:min(36svh,80vw);margin-block:12px}
-  .title{grid-row:3;line-height:.9}
-  .title .l2{text-align:left}
-  .hero .cta{grid-row:4;justify-self:stretch;margin-top:24px}
-  .steps,.privacy,.plans{grid-template-columns:minmax(0,1fr)}
-  .steps{gap:44px}
-  .endcard{flex-direction:column-reverse;align-items:flex-start}
+/* pricing, like a short list */
+.plans{list-style:none;margin:0;padding:0}
+.plans li{padding:18px 0;border-bottom:1px solid var(--line)}
+.plans .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.plans b{font-weight:600}
+.plans .price{font-weight:600;white-space:nowrap}
+.plans .price small{font-size:var(--f4);font-weight:400;color:var(--muted)}
+.plans p{color:var(--ink2);margin-top:4px}
+.fine{color:var(--muted);font-size:var(--f4);margin-top:16px;line-height:1.55}
+.fine+.fine{margin-top:8px}
+
+/* questions */
+.faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.faq div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;box-shadow:0 1px 2px rgb(40 30 15/.04)}
+.faq b{font-weight:600;display:block}
+.faq p{color:var(--ink2);margin-top:6px}
+
+footer{text-align:center;padding:clamp(64px,9vw,110px) var(--pad) 40px;color:var(--muted);font-size:var(--f4)}
+footer .end{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:36px;color:var(--ink);font-size:var(--f3)}
+footer .end img{width:74px;margin-bottom:6px}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:10px 0}
+footer nav a{color:var(--ink2)}
+footer .credit{max-width:60ch;margin:14px auto 0;line-height:1.55}
+
+/* reveal after the preloader */
+.js .rv{opacity:0;transform:translateY(16px);filter:blur(4px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),filter .9s var(--ease) var(--d,0s)}
+.ready .rv{opacity:1;transform:none;filter:none}
+.js .w{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(3px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease)}
+.ready .w{opacity:1;transform:none;filter:none}
+.js .sv{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.sv.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .bar nav{display:none}
+  .hero{min-height:auto;padding-top:110px;padding-bottom:clamp(140px,40vw,260px)}
+  .hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}
+  .hero::before{background:linear-gradient(180deg,rgb(247 246 242/.82) 0%,rgb(247 246 242/.55) 55%,rgb(247 246 242/.05) 82%,var(--paper) 100%)}
+  .card{margin-top:56px}
+  .faq{grid-template-columns:minmax(0,1fr)}
+  .sec-head .sub{display:none}
+  .story li{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .pre{display:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .w>*,.js .fade,.reveal{opacity:1;transform:none}
+  .js .rv,.js .w,.js .sv{opacity:1;transform:none;filter:none}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="t" viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="t" viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 
 <div class="pre" aria-hidden="true"><img src="/todopilot/img/pilot-head.webp" alt=""></div>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo fade" href="#top"><img class="icon" src="/todopilot/img/logo-64.png" alt="">TodoPilot</a>
-    <nav class="fade" style="--d:.1s"><a href="#how">How it works</a><a class="keep" href="#pricing">Pricing</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
-  </div>
+<header class="bar rv">
+  <a class="logo" href="#top"><img src="/todopilot/img/logo-64.png" alt="">TodoPilot</a>
+  <nav><a href="#evening">An evening</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav>
+  <span class="btn dark" aria-disabled="true">Coming soon</span>
 </header>
 
-<main>
 <section class="hero" id="top">
-  <p class="lede fade" style="--d:.55s"><b>A to-do list beside every page in Chrome.</b> Hand a to-do to Claude, and it gets done in your own browser, then ticked off.</p>
-
-  <div class="card fade" style="--d:.75s" aria-live="polite">
-    <h3>Tonight <span id="left">4 left</span></h3>
-    <ul id="list"></ul>
+  <div class="art" aria-hidden="true">
+    <img class="on" src="/todopilot/img/art/wivenhoe-2200.webp" srcset="/todopilot/img/art/wivenhoe-1100.webp 1100w, /todopilot/img/art/wivenhoe-2200.webp 2200w" sizes="100vw" alt="">
+    <img src="/todopilot/img/art/lake-george-2200.webp" srcset="/todopilot/img/art/lake-george-1100.webp 1100w, /todopilot/img/art/lake-george-2200.webp 2200w" sizes="100vw" alt="" loading="lazy">
   </div>
-
-  <button class="pilot fade" id="pilot" type="button" style="--d:.3s" aria-label="The TodoPilot mascot. Press to tick off the next to-do.">
-    <img class="on" data-pose="wave" src="/todopilot/img/pilot-wave.webp" alt="" width="383" height="382">
-    <img data-pose="thumbs" src="/todopilot/img/pilot-thumbs.webp" alt="" width="349" height="379">
-    <img data-pose="clipboard" src="/todopilot/img/pilot-clipboard.webp" alt="" width="346" height="382">
-  </button>
-
-  <h1 class="title"><span class="l1"><span class="w"><span style="--d:.05s">Your</span></span> <span class="w"><span style="--d:.13s">to&#8209;dos,</span></span></span><span class="l2"><span class="w"><span style="--d:.21s">on</span></span> <span class="w"><em style="--d:.29s">autopilot.</em></span></span></h1>
-
-  <span class="btn primary cta fade" style="--d:.9s" aria-disabled="true"><span class="dot"></span>Coming soon to Chrome</span>
-</section>
-
-<section class="band" id="how">
   <div class="wrap">
-    <div class="head"><h2>Three steps, then it's <em>off your mind</em></h2></div>
-    <div class="steps">
-      <div class="step reveal">
-        <svg viewBox="0 0 300 190" role="img" aria-label="A web page being saved into the list">
-          <rect width="300" height="190" fill="#eef1ff"/>
-          <rect x="24" y="32" width="150" height="126" rx="12" fill="#fff" stroke="#d9ddf3" stroke-width="2"/>
-          <rect x="38" y="50" width="60" height="8" rx="4" fill="#d9ddf3"/>
-          <rect x="38" y="72" width="96" height="10" rx="5" fill="#c9cfee"/><rect x="38" y="92" width="120" height="8" rx="4" fill="#e3e6f6"/><rect x="38" y="108" width="110" height="8" rx="4" fill="#e3e6f6"/><rect x="38" y="124" width="80" height="8" rx="4" fill="#e3e6f6"/>
-          <path d="M186 94h36" stroke="#2f4bff" stroke-width="5" stroke-linecap="round"/><path d="M212 83l11 11-11 11" fill="none" stroke="#2f4bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="258" cy="94" r="24" fill="#2f4bff"/><path d="M258 83v22M247 94h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-        <h3><span>01</span>Save it</h3>
-        <p>Type it, say it, or press Alt+Shift+B on any page. Right-click a link or some text to save that. Pick tonight, this week, or a date.</p>
-      </div>
-      <div class="step reveal">
-        <svg viewBox="0 0 300 190" role="img" aria-label="A to-do being swiped right to the pilot">
-          <rect width="300" height="190" fill="#eef1ff"/>
-          <rect x="20" y="72" width="160" height="46" rx="14" fill="#fff" stroke="#d9ddf3" stroke-width="2"/>
-          <circle cx="44" cy="95" r="9" fill="none" stroke="#c9cfee" stroke-width="3"/>
-          <rect x="62" y="90" width="98" height="10" rx="5" fill="#c9cfee"/>
-          <path d="M60 140h110" stroke="#2f4bff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
-          <image href="/todopilot/img/pilot-head.webp" x="186" y="46" width="100" height="82"/>
-        </svg>
-        <h3><span>02</span>Hand it off</h3>
-        <p>Swipe right or tap the bolt. Claude opens with the to-do ready. You press send. Nothing starts without you.</p>
-      </div>
-      <div class="step reveal">
-        <svg viewBox="0 0 300 190" role="img" aria-label="The to-do ticked off with Claude's answer">
-          <rect width="300" height="190" fill="#eef1ff"/>
-          <rect x="24" y="40" width="252" height="110" rx="14" fill="#fff" stroke="#d9ddf3" stroke-width="2"/>
-          <circle cx="52" cy="72" r="12" fill="#2f4bff"/><path d="M46 72.5l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="74" y="66" width="130" height="10" rx="5" fill="#c9cfee"/>
-          <rect x="40" y="98" width="220" height="38" rx="10" fill="#f5f6fb"/>
-          <rect x="52" y="108" width="150" height="8" rx="4" fill="#2f4bff" fill-opacity=".55"/><rect x="52" y="122" width="100" height="7" rx="3.5" fill="#c9cfee"/>
-        </svg>
-        <h3><span>03</span>It's done</h3>
-        <p>Claude shows each step in your list as it works, then ticks the to-do off with the answer: a price, a link, a booking found.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band soft" id="chrome">
-  <div class="wrap split">
     <div>
-      <h2>Works in your Chrome, with <em>your logins</em></h2>
-      <p>No second browser, no new passwords. TodoPilot opens its tabs in a yellow "TodoPilot" group so you can watch every click, and you can close them any time.</p>
-      <ul class="rules">
-        <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Asks you first before it pays, books, sends or deletes anything.</li>
-        <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Only works on to-dos you hand it. Your other tabs are left alone.</li>
-        <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Can't touch browser settings or Chrome Web Store pages.</li>
-      </ul>
-    </div>
-    <div class="browser reveal" aria-label="Example of TodoPilot working in a tab group">
-      <div class="bar"><i></i><i></i><i></i><span>shop.example.com/standing-desks</span></div>
-      <div class="tabs">
-        <div class="tabbar"><span class="tab">Inbox</span><span class="grp">TodoPilot</span><span class="tab on">Desks under $300</span><span class="tab">Reviews</span></div>
-        <div class="log">
-          <div><span>9:41 pm</span>Searching for standing desks under $300</div>
-          <div><span>9:42 pm</span>Comparing 3 desks: size, weight limit, reviews</div>
-          <div><span>9:43 pm</span>Best pick found, adding the link to your to-do</div>
-          <div class="ask"><b>Add it to your cart?</b><button class="mini" type="button">Yes, add it</button></div>
-        </div>
+      <h1 id="lede"><b>The things you meant to do today, actually done.</b> Save a to-do from any page in Chrome. When you're ready, Claude does it in your own browser while you watch, and ticks it off.</h1>
+      <div class="actions rv" style="--d:.9s">
+        <span class="btn dark" aria-disabled="true">Coming soon to Chrome</span>
+        <a class="btn light" href="#evening">See how an evening goes</a>
       </div>
     </div>
+    <aside class="card rv" style="--d:.6s" aria-live="polite">
+      <div class="card-top"><span class="label">Tonight</span><span class="label" id="left">4 left</span></div>
+      <ul id="list"></ul>
+      <button class="pilot" id="pilot" type="button" aria-label="Tick off the next to-do">
+        <img class="on" data-pose="wave" src="/todopilot/img/pilot-wave.webp" alt="">
+        <img data-pose="thumbs" src="/todopilot/img/pilot-thumbs.webp" alt="">
+        <img data-pose="clipboard" src="/todopilot/img/pilot-clipboard.webp" alt="">
+      </button>
+    </aside>
   </div>
 </section>
 
-<section class="band" id="pricing">
+<main>
   <div class="wrap">
-    <div class="head"><h2>Simple <em>pricing</em></h2><p>You need your own Claude account to hand off to-dos. TodoPilot doesn't include a Claude plan.</p></div>
-    <div class="plans">
-      <div class="plan reveal">
-        <h3>Free</h3>
-        <div class="price">$0</div>
-        <ul>
-          <li><i><svg width="14" height="14"><use href="#t"/></svg></i>To-do list beside every page</li>
-          <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Save pages, links and text; type it or say it</li>
-          <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Tonight, this week or any date, with reminders</li>
-          <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Hand a to-do to Claude in one tap</li>
-        </ul>
-        <small>Your list stays in Chrome on this computer.</small>
-        <span class="btn ghost" aria-disabled="true">Coming soon to Chrome</span>
+    <section class="sec cols" id="evening">
+      <div>
+        <div class="sec-head"><h2>An evening with TodoPilot</h2><p class="sub">A Tuesday, start to finish</p></div>
+        <ol class="story">
+          <li class="sv"><time>2:14 pm</time><div><b>You find a standing desk on a blog.</b><span>No time now. One click and the page is on tonight's list, link and all. Back to work.</span></div></li>
+          <li class="sv"><time>6:40 pm</time><div><b>Maya sends you an article.</b><span>You save it before the chat buries it. Your head stays clear.</span></div></li>
+          <li class="sv"><time>9:00 pm</time><div><b>Four things, all from today.</b><span>You open the list beside the page you're on and swipe the desk to Claude.</span></div></li>
+          <li class="sv"><time>9:03 pm</time><div><b>Claude shops. You watch.</b><span>It works in a tab you can see, in your own Chrome with your logins, compares three desks under $300, and stops to ask before adding one to your cart.</span></div></li>
+          <li class="sv"><time>9:05 pm</time><div><b>Done, with the link.</b><span>You say yes. The to-do ticks itself off with the answer. The article is next.</span></div></li>
+          <li class="sv"><time>Midnight</time><div><b>Tomorrow starts clean.</b><span>Whatever you didn't get to lets go when its deadline passes. No pile waiting for you.</span></div></li>
+        </ol>
       </div>
-      <div class="plan pro reveal">
-        <h3>Pro</h3>
-        <div class="price">$4 <span>/ month</span></div>
-        <small>or $36 a year (save 25%)</small>
-        <ul>
-          <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Everything in Free</li>
-          <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Connect TodoPilot to your Claude: Claude reads your list, does to-dos and ticks them off</li>
-          <li><i><svg width="14" height="14"><use href="#t"/></svg></i>Your list backed up and synced</li>
+      <div id="pricing">
+        <div class="sec-head"><h2>Pricing</h2></div>
+        <ul class="plans">
+          <li class="sv"><div class="row"><b>Free</b><span class="price">$0</span></div><p>Save from any page, set tonight, this week or any date, and hand a to-do to Claude in one tap.</p></li>
+          <li class="sv"><div class="row"><b>Pro</b><span class="price">$4 <small>/ month</small></span></div><p>Claude reads your list, does to-dos and ticks them off itself. Your list is backed up and synced. Or $36 a year.</p></li>
         </ul>
-        <small>Unlocked in the extension right after you pay. Cancel any time.</small>
-        <span class="btn primary" aria-disabled="true">Pro coming soon</span>
+        <p class="fine">You need your own Claude account. Prices in US dollars, paid through Dodo Payments, who may add tax for your country. Cancel any time, full refund within 14 days (<a href="/todopilot/refund/">refund policy</a>).</p>
+        <p class="fine">Your list stays in Chrome on this computer until you connect Claude. No ads, never sold (<a href="/todopilot/privacy/">privacy policy</a>).</p>
       </div>
-    </div>
-    <p class="note">Prices in US dollars. Payments are handled by Dodo Payments, who may add sales tax or VAT for your country. Full refund within 14 days, see the <a href="/todopilot/refund/">refund policy</a>.</p>
-  </div>
-</section>
+    </section>
 
-<section class="band" id="privacy" style="padding-top:0">
-  <div class="wrap">
-    <div class="head"><h2>Your list <em>stays yours</em></h2><p>Read the full <a href="/todopilot/privacy/">privacy policy</a>.</p></div>
-    <div class="privacy">
-      <div class="reveal"><h3>On this computer first</h3><p>Your to-dos are kept in Chrome on this computer. Nothing leaves it until you choose to connect Claude.</p></div>
-      <div class="reveal"><h3>Synced only when you connect</h3><p>When you connect Claude, your to-dos are copied to the TodoPilot server so Claude can read them and tick them off. No ads, and your list is never sold.</p></div>
-      <div class="reveal"><h3>Claude is yours</h3><p>TodoPilot doesn't run AI on its own servers. Your own Claude account does the work, under your own plan and settings.</p></div>
-    </div>
+    <section class="sec" id="questions">
+      <div class="sec-head"><h2>Questions</h2><p>Something else? <a href="/todopilot/contact/">Write to us</a></p></div>
+      <div class="faq">
+        <div class="sv"><b>Will it do things without asking?</b><p>No. Nothing starts until you hand it a to-do and press send, and it asks before it pays, books, sends or deletes anything.</p></div>
+        <div class="sv"><b>Do I need Claude?</b><p>For the list, no. To have to-dos done for you, yes: your own Claude account does the work, under your own plan.</p></div>
+        <div class="sv"><b>What can't it do?</b><p>Phone things like calls or alarms. Pages that need a captcha or a code from your phone stop and ask you to finish that part.</p></div>
+      </div>
+    </section>
   </div>
-</section>
-
-<section class="band" id="faq" style="padding-top:0">
-  <div class="wrap faqgrid">
-    <div class="side"><h2>Questions</h2><p>Something not covered here? Write to <a href="/todopilot/contact/">us</a>.</p><img src="/todopilot/img/pilot-clipboard.webp" alt="" width="346" height="382" loading="lazy"></div>
-    <div class="faq">
-      <details open><summary>Do I need Claude?</summary><p>For the list, no: saving, dates and ticking off work on their own. To hand a to-do off, yes, your own Claude account. With Pro you also connect TodoPilot to Claude once, under Settings, Connectors, so Claude can read your list and tick to-dos off.</p></details>
-      <details><summary>Does it start tasks by itself?</summary><p>No. You hand a to-do off, Claude opens with it ready, and you press send. TodoPilot never starts work you didn't ask for.</p></details>
-      <details><summary>What can't it do?</summary><p>Phone things like calls, alarms or WhatsApp. Pages that need a captcha or a code from your phone stop and ask you to finish that part.</p></details>
-      <details><summary>How do I cancel or get a refund?</summary><p>Cancel any time from the link in your receipt email, or write to ramanthapa160@gmail.com. Pro stays on until the end of the time you paid for. Ask within 14 days of a payment for a full refund.</p></details>
-      <details><summary>What happens to old to-dos?</summary><p>Every to-do has a deadline. When it passes, TodoPilot lets the to-do go, so your list never turns into a pile.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
-  <div class="wrap endcard reveal">
-    <div><h2>Set the course. <em>Sit back.</em></h2><p>TodoPilot for Chrome is coming soon.</p></div>
-    <img src="/todopilot/img/pilot-thumbs.webp" alt="" width="349" height="379" loading="lazy">
-  </div>
-</section>
 </main>
 
 <footer>
-  <div class="wrap"><span class="who"><img class="icon" src="/todopilot/img/logo-64.png" alt="">TodoPilot for Chrome · by Raman Thapa, Nepal</span><span class="legal"><a href="#pricing">Pricing</a><a href="/todopilot/terms/">Terms</a><a href="/todopilot/privacy/">Privacy</a><a href="/todopilot/refund/">Refunds</a><a href="/todopilot/contact/">Contact</a></span></div>
+  <div class="end"><img src="/todopilot/img/pilot-thumbs.webp" alt="" loading="lazy"><span>Set the course. Sit back.</span><span class="label">TodoPilot for Chrome is coming soon</span></div>
+  <p>TodoPilot · by Raman Thapa, Nepal</p>
+  <nav><a href="/todopilot/terms/">Terms</a><a href="/todopilot/privacy/">Privacy</a><a href="/todopilot/refund/">Refunds</a><a href="/todopilot/contact/">Contact</a></nav>
+  <p class="credit">Paintings: John Constable, <i>Wivenhoe Park, Essex</i>, 1816, National Gallery of Art, Washington. John Frederick Kensett, <i>Lake George</i>, 1869, The Metropolitan Museum of Art. Both public domain.</p>
 </footer>
 
 <script>
@@ -392,60 +239,73 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-// header gets a background once you scroll
-const top = document.querySelector('.top');
-const onScroll = () => top.classList.toggle('scrolled', scrollY > 24);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+// hero sentence: split into words so they can rise in one after another
+const lede = document.getElementById('lede');
+let wi = 0;
+const splitWords = node => [...node.childNodes].forEach(n => {
+  if (n.nodeType === 3) {
+    const frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.append(part); return; }
+      const s = document.createElement('span'); s.className = 'w'; s.textContent = part;
+      s.style.transitionDelay = (0.15 + wi++ * 0.03) + 's'; frag.append(s);
+    });
+    n.replaceWith(frag);
+  } else splitWords(n);
+});
+splitWords(lede);
 
-// scroll reveal for the sections below
-const els = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window && !reduce) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  els.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
-} else els.forEach(el => el.classList.add('in'));
+// sections fade in as you reach them
+const io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;
+document.querySelectorAll('.sv').forEach((el, i) => { if (io) { el.style.transitionDelay = (i % 3) * 70 + 'ms'; io.observe(el); } else el.classList.add('in'); });
 
-// demo list + pilot poses
+// the Tonight card: the pilot ticks one off every few seconds (or when you press it) and changes pose
 const todos = [
-  ['Find a standing desk under $300', 'Best pick: link added'],
-  ['Book a table for Friday, 4 people', 'Table found for 8 pm'],
+  ['Find a standing desk under $300', 'Best pick found, link added'],
+  ['Book a table for Friday, 4 people', 'Booked for 8 pm, after your yes'],
   ['Read the article Maya sent', 'Summary added'],
   ['Check the weather for the hike', 'Clear, about 9°C'],
 ];
-let doneN = 0;
+let doneN = 0, timer;
 const list = document.getElementById('list'), left = document.getElementById('left');
 const pilot = document.getElementById('pilot'), poses = pilot.querySelectorAll('img');
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render() {
-  list.innerHTML = todos.map(([t, r], i) => `<li class="${i < doneN ? 'done' : ''}"><i><svg width="12" height="12"><use href="#t"/></svg></i><div><b>${esc(t)}</b><em>${esc(r)}</em></div></li>`).join('');
+  list.innerHTML = todos.map(([t, r], i) => `<li class="${i < doneN ? 'done' : ''}"><i><svg width="11" height="11"><use href="#t"/></svg></i><div><b>${esc(t)}</b><small>${esc(r)}</small></div></li>`).join('');
   const n = todos.length - doneN;
   left.textContent = n ? `${n} left` : 'All done';
-  // wave to start, thumbs up when a to-do is done, clipboard while picking the next one
   const pose = doneN === 0 ? 'wave' : (doneN === todos.length || doneN % 2) ? 'thumbs' : 'clipboard';
   poses.forEach(img => img.classList.toggle('on', img.dataset.pose === pose));
 }
 render();
-let timer;
 function tick() {
   doneN = doneN >= todos.length ? 0 : doneN + 1;
   render();
   pilot.classList.remove('hop'); void pilot.offsetWidth; pilot.classList.add('hop');
   schedule();
 }
-function schedule() { clearTimeout(timer); if (!reduce) timer = setTimeout(tick, 3400); }
+function schedule() { clearTimeout(timer); if (!reduce) timer = setTimeout(tick, doneN === todos.length ? 5000 : 3600); }
 pilot.addEventListener('click', tick);
-document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : schedule());
 
-// preloader: at least ~1s, waits for fonts (max 2.5s), then slides up and the hero comes in
+// the painting behind the hero slowly changes
+const arts = document.querySelectorAll('.art img');
+let ai = 0;
+if (!reduce) setInterval(() => { if (document.hidden) return; arts[ai].classList.remove('on'); ai = (ai + 1) % arts.length; arts[ai].classList.add('on'); }, 11000);
+
+// short preloader: waits for fonts and the first painting (at most 2.2s), then the hero comes in
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const first = arts[0];
 const t0 = performance.now();
-Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(2500)])
-  .then(() => wait(reduce ? 0 : Math.max(0, 1000 - (performance.now() - t0))))
-  .then(() => {
-    scrollTo(0, 0);
-    document.body.classList.add('loaded');
-    setTimeout(() => { document.body.classList.add('ready'); setTimeout(schedule, 1200); }, reduce ? 0 : 380);
-    setTimeout(() => document.querySelector('.pre')?.remove(), 1400);
-  });
+Promise.race([
+  Promise.all([document.fonts ? document.fonts.ready : 0, first.complete ? 0 : new Promise(r => { first.onload = first.onerror = r; })]),
+  wait(2200),
+]).then(() => wait(reduce ? 0 : Math.max(0, 800 - (performance.now() - t0)))).then(() => {
+  scrollTo(0, 0);
+  document.body.classList.add('loaded');
+  setTimeout(() => { document.body.classList.add('ready'); setTimeout(schedule, 1800); }, reduce ? 0 : 250);
+  setTimeout(() => document.querySelector('.pre')?.remove(), 1000);
+});
 }
 </script>
 </body>
