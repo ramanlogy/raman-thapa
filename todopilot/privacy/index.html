@@ -43,7 +43,7 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="m" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffcf2e"/><path d="M17 34l10 10 21-24" fill="none" stroke="#121633" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 20l9-6-3 10z" fill="#ff4d4d"/></symbol></svg>
 <nav><div class="wrap"><a class="logo" href="/todopilot/"><img class="mark" src="/todopilot/img/logo-64.png" alt="" style="border-radius:22%">TodoPilot</a><a class="back" href="/todopilot/#pricing">Pricing</a></div></nav>
-<header><div class="in"><h1>Privacy Policy</h1><p>Last updated 8 December 2026</p></div></header>
+<header><div class="in"><h1>Privacy Policy</h1><p>Last updated 12 December 2026</p></div></header>
 <main>
 
 <p>This policy explains what data TodoPilot handles, where it is kept, and what you can do about it. TodoPilot is run by Raman Thapa, Nepal. Questions: <a href="mailto:ramanthapa160@gmail.com">ramanthapa160@gmail.com</a>.</p>
@@ -51,16 +51,21 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
 <h2>Data kept on your computer</h2>
 <ul>
 <li>Your to-dos: the text, any saved page link and title, the deadline, and whether it is done. These are kept in Chrome's storage on your computer.</li>
-<li>Your settings, such as reminder times.</li>
+<li>Your settings, such as reminder times, and whether Claude or the TodoPilot agent is connected.</li>
 </ul>
 <h2>Data sent to our server (only when you connect)</h2>
-<p>When you connect TodoPilot to Claude (a Pro feature), we create an account for you made of a random ID and a secret key. Your to-dos are then copied to our server so Claude can read them and tick them off. The server runs on Cloudflare. We do not ask for your name for this.</p>
+<p>When you connect TodoPilot to Claude, we create an account for you made of a random ID and a secret key. Your to-dos are then copied to our server so Claude can read them and tick them off. The server runs on Cloudflare. We do not ask for your name for this.</p>
+<p>To make connecting quicker, the Connect button copies our connector address to your clipboard and opens Claude's connector settings in a new tab. When you open our Link page, TodoPilot fills in your link code for you. Nothing is linked until you press Link yourself.</p>
+<h2>TodoPilot agent on your computer (optional)</h2>
+<p>If you install the TodoPilot agent (with Claude Code), it runs on your own computer and talks to the extension only on your computer (127.0.0.1). It uses your own Claude Code to do the to-dos you hand it, in a tab of your browser. While it works, it can read and click on the page in that tab. Your to-dos and pages are not sent to us by the agent. The agent checks npm (the public package site) every few hours for a newer version of itself; you can turn this off.</p>
 <h2 id="waitlist">Launch waitlist</h2>
 <p>If you leave your email on the TodoPilot website to hear when the extension is live, we keep that email, the date you signed up, the page you signed up on and the country Cloudflare guesses from your connection. We use it only to email you about the launch. We also keep a scrambled (hashed) version of your IP address for up to a day, only to stop spam sign-ups. It is stored on Cloudflare. To be removed, email ramanthapa160@gmail.com or use the unsubscribe link in that email.</p>
 <h2>Page content</h2>
 <p>When you save a page, TodoPilot stores its address and title. When you hand a to-do off and TodoPilot works in a tab for you, it reads that tab's page to do the task. It doesn't read your other tabs, and it doesn't keep your browsing history.</p>
 <h2>Voice</h2>
-<p>If you add a to-do by voice, Chrome's built-in speech recognition turns your speech into text. Chrome may send the audio to Google to do this. TodoPilot only keeps the resulting text.</p>
+<p>If you add a to-do by voice in Chrome, Chrome's built-in speech recognition turns your speech into text. Chrome may send the audio to Google to do this.</p>
+<p>In browsers without built-in speech recognition (such as Brave), TodoPilot turns your speech into text on your own computer. Your audio never leaves your computer. To do this, TodoPilot downloads a small speech model (about 40 MB) from Hugging Face the first time you use voice, then keeps it on your computer. That download sends Hugging Face a normal web request (your IP address), but no audio and no to-dos.</p>
+<p>Either way, TodoPilot keeps only the resulting text, never the audio.</p>
 <h2>Claude</h2>
 <p>When you hand a to-do to Claude, the to-do text goes to your Claude account at Anthropic. Anthropic's privacy policy covers what happens there.</p>
 <h2>Payments</h2>
@@ -76,6 +81,8 @@ footer .legal{display:flex;gap:16px;flex-wrap:wrap}
 <li>Cloudflare: hosts our server and database.</li>
 <li>Dodo Payments: processes payments and taxes.</li>
 <li>Anthropic: runs your Claude account, when you use it with TodoPilot.</li>
+<li>Google: turns speech into text when you use voice in Chrome.</li>
+<li>Hugging Face: hosts the speech model that browsers like Brave download once for on-device voice.</li>
 </ul>
 <h2>How long we keep it</h2>
 <p>Synced to-dos stay on our server until you delete them or ask us to delete your account. Payment records are kept as long as the law requires. Waitlist emails are kept until you ask to be removed.</p>
